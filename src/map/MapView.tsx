@@ -2,6 +2,7 @@ import { Map as MapLibreMap, NavigationControl, setWorkerUrl, type StyleSpecific
 import 'maplibre-gl/dist/maplibre-gl.css'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import { useEffect, useRef } from 'react'
+import { useProjection } from './projection'
 import type { Theme } from '../theme/theme'
 import { themedStyle } from './style'
 
@@ -19,6 +20,7 @@ const STYLE_URL: Record<Theme, string> = {
 export function MapView({ theme, onReady }: { theme: Theme; onReady?: (map: MapLibreMap | null) => void }) {
   const container = useRef<HTMLDivElement>(null)
   const ready = useRef(onReady)
+  const live = useRef<MapLibreMap | null>(null)
   useEffect(() => {
     ready.current = onReady
   })
@@ -34,7 +36,7 @@ export function MapView({ theme, onReady }: { theme: Theme; onReady?: (map: MapL
         if (cancelled || !container.current) return
         map = new MapLibreMap({
           container: container.current,
-          style: themedStyle(style, theme),
+          style: { ...themedStyle(style, theme), projection: { type: useProjection.getState().projection } },
           center: [12, 30],
           zoom: 2,
           maxPitch: 70,
@@ -47,6 +49,7 @@ export function MapView({ theme, onReady }: { theme: Theme; onReady?: (map: MapL
           const credit = container.current?.querySelector('.maplibregl-ctrl-attrib')
           credit?.classList.remove('maplibregl-compact-show')
           credit?.removeAttribute('open')
+          live.current = map ?? null
           ready.current?.(map ?? null)
         })
       })
@@ -61,10 +64,18 @@ export function MapView({ theme, onReady }: { theme: Theme; onReady?: (map: MapL
     return () => {
       watcher.disconnect()
       cancelled = true
+      live.current = null
       ready.current?.(null)
       map?.remove()
     }
   }, [theme])
+
+  // Switching between the flat map and the globe changes the live map; nothing is rebuilt.
+  const projection = useProjection((s) => s.projection)
+  useEffect(() => {
+    const map = live.current
+    if (map) map.setProjection({ type: projection })
+  }, [projection])
 
   // MapLibre's own stylesheet makes its element position:relative, so the sizing lives on a wrapper.
   return (

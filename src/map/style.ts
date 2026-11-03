@@ -55,10 +55,10 @@ const ROADS_FROM_ZOOM = 10
 
 const PALETTE: Record<
   Theme,
-  { background: string; water: string; building: string; country: string; region: string }
+  { background: string; water: string; building: string; country: string; region: string; glow: string; haze: string }
 > = {
-  dark: { background: '#071326', water: '#0d2a52', building: '#2f6aa8', country: 'rgba(150,205,255,0.7)', region: 'rgba(110,165,225,0.42)' },
-  light: { background: '#eaf4ff', water: '#b4d4f2', building: '#b9d3ee', country: 'rgba(30,100,175,0.7)', region: 'rgba(40,115,195,0.6)' },
+  dark: { background: '#071326', water: '#0d2a52', building: '#2f6aa8', country: 'rgba(150,205,255,0.7)', region: 'rgba(110,165,225,0.42)', glow: '#3d8fe8', haze: '#0a1d3a' },
+  light: { background: '#eaf4ff', water: '#b4d4f2', building: '#b9d3ee', country: 'rgba(30,100,175,0.7)', region: 'rgba(40,115,195,0.6)', glow: '#7ab8f0', haze: '#cfe6fb' },
 }
 
 const sourceLayerOf = (layer: LayerSpecification): string | undefined =>
@@ -141,5 +141,15 @@ export function themedStyle(style: StyleSpecification, theme: Theme): StyleSpeci
   const firstLabel = layers.findIndex((layer) => layer.type === 'symbol')
   const at = firstLabel === -1 ? layers.length : firstLabel
   layers.splice(at, 0, ...borderLayers(theme), buildings)
-  return { ...style, layers }
+  // Only seen on the globe: a glow around the planet's edge, so it reads as a ball and not a dark disc.
+  const sky = {
+    'sky-color': colors.haze,
+    'horizon-color': colors.glow,
+    'fog-color': colors.haze,
+    'sky-horizon-blend': 0.6,
+    'horizon-fog-blend': 0.6,
+    'fog-ground-blend': 0.8,
+    'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0],
+  } as unknown as StyleSpecification['sky']
+  return { ...style, layers, sky }
 }

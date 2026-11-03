@@ -6,6 +6,7 @@ import { SheetLayout } from '../layout/SheetLayout'
 import { LocationPicker } from '../location/LocationPicker'
 import { OnboardingDialog } from '../location/OnboardingDialog'
 import { MapView } from '../map/MapView'
+import { ProjectionToggle } from '../map/ProjectionToggle'
 import { useMapStore } from '../map/mapStore'
 import { PeoplePanel } from '../people/PeoplePanel'
 import { InboxPanel } from '../social/InboxPanel'
@@ -46,6 +47,7 @@ export function MapPage() {
           </div>
           <LocationPicker map={map} />
           <SubjectsMenu />
+          <ProjectionToggle />
           <ZoneHover />
         </div>
         <ChatDrawer />

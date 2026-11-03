@@ -42,6 +42,14 @@ describe('themedStyle', () => {
     ],
   } as unknown as StyleSpecification
 
+  it('gives the globe a glow in each theme', () => {
+    const dark = themedStyle(base, 'dark').sky
+    const light = themedStyle(base, 'light').sky
+    expect(dark?.['horizon-color']).toBeTruthy()
+    expect(light?.['horizon-color']).toBeTruthy()
+    expect(dark?.['horizon-color']).not.toBe(light?.['horizon-color'])
+  })
+
   it('puts the 3D buildings below the labels', () => {
     const ids = themedStyle(base, 'dark').layers.map((l) => l.id)
     expect(ids.indexOf('buildings-3d')).toBe(ids.indexOf('label') - 1)
