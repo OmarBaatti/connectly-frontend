@@ -1,0 +1,60 @@
+import type { StyleSpecification } from 'maplibre-gl'
+import { describe, expect, it } from 'vitest'
+import { parseColor, themedStyle, toBlue } from './style'
+
+describe('parseColor', () => {
+  it('reads the notations used by the map styles', () => {
+    expect(parseColor('#fff')?.rgb).toEqual([255, 255, 255])
+    expect(parseColor('#102030')?.rgb).toEqual([16, 32, 48])
+    expect(parseColor('rgb(27 ,27 ,29)')?.rgb).toEqual([27, 27, 29])
+    expect(parseColor('rgba(10, 20, 30, 0.5)')).toEqual({ rgb: [10, 20, 30], alpha: 0.5 })
+    expect(parseColor('hsl(0,0%,100%)')?.rgb).toEqual([255, 255, 255])
+    expect(parseColor('hsl(120, 100%, 25%)')?.rgb).toEqual([0, 128, 0])
+  })
+
+  it('returns null for anything else instead of throwing', () => {
+    expect(parseColor('not a colour')).toBeNull()
+    expect(parseColor('rgb(1,2)')).toBeNull()
+    expect(parseColor('rgb(a,b,c)')).toBeNull()
+  })
+})
+
+describe('toBlue', () => {
+  it('keeps the order of brightness and the transparency', () => {
+    const channel = (c: string) => parseColor(c)!.rgb[2]
+    expect(channel(toBlue('rgb(20,20,20)'))).toBeLessThan(channel(toBlue('rgb(200,200,200)')))
+    expect(parseColor(toBlue('rgba(255,255,255,0.4)'))?.alpha).toBe(0.4)
+  })
+
+  it('leaves non-colours alone', () => {
+    expect(toBlue('hello')).toBe('hello')
+  })
+})
+
+describe('themedStyle', () => {
+  const base = {
+    version: 8,
+    sources: { openmaptiles: { type: 'vector', url: 'x' } },
+    layers: [
+      { id: 'background', type: 'background', paint: { 'background-color': 'rgb(12,12,12)' } },
+      { id: 'water', type: 'fill', source: 'openmaptiles', 'source-layer': 'water', paint: { 'fill-color': 'rgb(27,27,29)' } },
+      { id: 'label', type: 'symbol', source: 'openmaptiles', 'source-layer': 'place', paint: { 'text-color': '#fff' } },
+    ],
+  } as unknown as StyleSpecification
+
+  it('puts the 3D buildings below the labels', () => {
+    const ids = themedStyle(base, 'dark').layers.map((l) => l.id)
+    expect(ids.indexOf('buildings-3d')).toBe(ids.indexOf('label') - 1)
+  })
+
+  it('does not change the style it is given', () => {
+    themedStyle(base, 'dark')
+    expect(base.layers).toHaveLength(3)
+  })
+
+  it('uses its own water and background colours in each theme', () => {
+    const waterColor = (theme: 'dark' | 'light') =>
+      (themedStyle(base, theme).layers[1] as unknown as { paint: Record<string, string> }).paint['fill-color']
+    expect(waterColor('dark')).not.toBe(waterColor('light'))
+  })
+})

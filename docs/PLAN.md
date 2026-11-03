@@ -1,0 +1,49 @@
+# Connectly frontend: plan
+
+Vite + React + TypeScript. This repository is the client for the Connectly backend (Spring Boot, separate repository).
+The backend is the one handed in for the exam; this client is the base of the product to be launched later.
+
+## Decisions
+
+| Area | Decision |
+|---|---|
+| Look | Dark first, then light. Light blue, translucent "glass" panels. Not a Skool look: only the map idea and the pin clustering are borrowed. |
+| Language | English only (strings kept in one place so a translation is possible later). |
+| Devices | Desktop first, then mobile (map plus bottom sheets). |
+| Stack | React, TypeScript, Tailwind CSS 4 (shadcn/ui components added as needed), TanStack Query, React Router, Zustand for small client state. |
+| Map | MapLibre GL with OpenFreeMap vector tiles (no key, 3D buildings when zoomed in). Globe projection is built into MapLibre, so it comes as a toggle later. |
+| API | REST with typed models generated from the backend's OpenAPI description. GraphQL only for the global search box. |
+| Sessions | Short access token plus refresh token (backend addition). |
+| Realtime | WebSocket for chat and online status (backend addition). Polling is the fallback while that is not built. |
+| Messages | Plain Unicode text with a timestamp; emojis supported. Replies, images and links come later. |
+| Tests | Component tests (Vitest and Testing Library) and three end-to-end flows. |
+
+## Screens and behaviour
+
+- **Map (home).** Countries are shaded subtly and highlighted on hover. When the map is zoomed into a country its regions appear outlined, with a hover highlight. Pins are merged into a cluster bubble ("128") that splits as you zoom in; individual users show their avatar. Your own pin is highlighted. Buildings appear in 3D at high zoom.
+- **Zone clicks.** Click a country: the country chat opens in the right drawer. Click a region: that region's chat. Clicking another region while a region chat is open moves to the new region's chat. Clicking the same zone again toggles country and region. A country without regions always opens the country chat. The ocean is not clickable (or opens the global chat; to be decided when we see it).
+- **Right drawer (chat).** One chat at a time, like the clan chat and global chat in Clash of Clans. A button always brings you to the global chat.
+- **Subjects menu (top right).** A round button. Clicking it expands a vertical column of circles underneath, each with an icon and the subject's name, like a radial menu laid out in a straight line. Default icons are provided; admins can upload one when creating a subject.
+- **People panel (left).** Searchable list of users with filters: name, near me, in this zone, friends, online. A setting controls whether you appear in it. Clicking a person flies to their pin when their location is public.
+- **Region statistics.** Users who only share their region have no pin. They are counted in the region panel (people, messages, and so on) instead.
+- **Rest of the app.** Login and register with a short privacy explanation, direct messages, friends and requests, notifications, global search, own statistics, moderator console (reports, mute, ban), admin console (roles, subjects with icons), settings (profile, security, location and privacy, appearance, account export and deletion).
+
+## Phases
+
+Each phase ends with the app working, tests passing and a commit. The backend is extended only when a screen needs it.
+
+| Phase | Frontend | Backend additions |
+|---|---|---|
+| F0 | Project, theme, app shell, typed API client, login and register, empty map with buildings | CORS already allows 5173; none needed |
+| F1 | Session handling (refresh), profile and avatar, settings skeleton | Refresh tokens |
+| F2 | Zones on the map (countries, regions), hover and click, breadcrumb | Zones endpoint: countries and regions with their room ids; polygons from Natural Earth; region list aligned with Natural Earth |
+| F3 | Chat drawer: messages, load older, post, edit, delete, reactions, report | `after` parameter for messages; later the WebSocket |
+| F4 | Pins and clusters, your pin, location settings and onboarding | Map endpoint: users inside the visible area grouped by zoom |
+| F5 | People list with search and filters, profile cards, online status | Public user directory; "show me in the list" setting; presence |
+| F6 | Subjects menu | Subject icon (default icons plus upload) |
+| F7 | Direct messages, friends, notifications | Unread and notification summary |
+| F8 | Statistics views, region statistics | None expected |
+| F9 | Moderator and admin consoles | None expected |
+| F10 | Realtime over WebSocket, presence | Spring WebSocket with JWT on connect |
+| F11 | Account export and deletion, mobile layout, polish | Account deletion and export |
+| Later | Globe mode, light theme polish, replies and images in messages | |
