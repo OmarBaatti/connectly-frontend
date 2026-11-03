@@ -46,7 +46,7 @@ export function AppHeader({ onMap = false }: { onMap?: boolean }) {
   const dark = theme === 'dark'
 
   return (
-    <header className="glass flex items-center gap-3 rounded-2xl px-4 py-2 max-md:gap-2 max-md:px-3">
+    <header className="flex h-14 shrink-0 items-center gap-3 border-b border-line bg-surface px-4 max-md:gap-2 max-md:px-3">
       <Link to="/" className="flex items-center gap-2.5" aria-label="Connectly home">
         <span aria-hidden className="size-6 rounded-full bg-gradient-to-br from-brand to-accent-strong shadow-[0_0_14px_var(--accent)]" />
         <span className="text-sm font-semibold uppercase tracking-[0.2em] text-brand max-sm:hidden">Connectly</span>
@@ -57,7 +57,7 @@ export function AppHeader({ onMap = false }: { onMap?: boolean }) {
             type="button"
             aria-pressed={peopleOpen}
             onClick={togglePeople}
-            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition max-md:px-2.5 ${peopleOpen ? 'bg-brand/25 font-medium text-ink' : 'text-ink-soft hover:bg-white/10 hover:text-ink'}`}
+            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition max-md:px-2.5 ${peopleOpen ? 'bg-brand/25 font-medium text-ink' : 'text-ink-soft hover:bg-hover hover:text-ink'}`}
           >
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
               <circle cx="9" cy="8" r="3.5" />
@@ -71,7 +71,7 @@ export function AppHeader({ onMap = false }: { onMap?: boolean }) {
             type="button"
             aria-pressed={statsOpen}
             onClick={toggleStats}
-            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition max-md:px-2.5 ${statsOpen ? 'bg-brand/25 font-medium text-ink' : 'text-ink-soft hover:bg-white/10 hover:text-ink'}`}
+            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition max-md:px-2.5 ${statsOpen ? 'bg-brand/25 font-medium text-ink' : 'text-ink-soft hover:bg-hover hover:text-ink'}`}
           >
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
@@ -84,7 +84,7 @@ export function AppHeader({ onMap = false }: { onMap?: boolean }) {
             type="button"
             aria-pressed={inGlobal}
             onClick={() => select({ level: 'global' })}
-            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition max-md:px-2.5 ${inGlobal ? 'bg-brand/25 font-medium text-ink' : 'text-ink-soft hover:bg-white/10 hover:text-ink'}`}
+            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition max-md:px-2.5 ${inGlobal ? 'bg-brand/25 font-medium text-ink' : 'text-ink-soft hover:bg-hover hover:text-ink'}`}
           >
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
               <circle cx="12" cy="12" r="9" />
@@ -99,7 +99,7 @@ export function AppHeader({ onMap = false }: { onMap?: boolean }) {
             aria-pressed={inboxOpen}
             aria-label={waiting > 0 ? `Inbox, ${waiting} waiting` : 'Inbox'}
             onClick={() => (inboxOpen ? toggleInbox() : openTab(summary && summary.unreadMessages === 0 && summary.incomingFriendRequests > 0 ? 'requests' : 'messages'))}
-            className={`relative grid size-9 place-items-center rounded-full transition ${inboxOpen ? 'bg-brand/25 text-ink' : 'text-ink-soft hover:bg-white/10 hover:text-ink'}`}
+            className={`relative grid size-9 place-items-center rounded-full transition ${inboxOpen ? 'bg-brand/25 text-ink' : 'text-ink-soft hover:bg-hover hover:text-ink'}`}
           >
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M6 9a6 6 0 1112 0c0 5 2 6.5 2 6.5H4S6 14 6 9zM10 19a2 2 0 004 0" />
@@ -115,7 +115,7 @@ export function AppHeader({ onMap = false }: { onMap?: boolean }) {
           type="button"
           onClick={toggle}
           aria-label={dark ? 'Switch to the light theme' : 'Switch to the dark theme'}
-          className="grid size-9 place-items-center rounded-full text-ink-soft transition hover:bg-white/10 hover:text-ink"
+          className="grid size-9 place-items-center rounded-full text-ink-soft transition hover:bg-hover hover:text-ink"
         >
           <ThemeIcon dark={dark} />
         </button>
@@ -123,7 +123,7 @@ export function AppHeader({ onMap = false }: { onMap?: boolean }) {
           <Link
             to="/moderation"
             aria-label={openReports > 0 ? `Moderation, ${openReports} open reports` : 'Moderation'}
-            className="relative grid size-9 place-items-center rounded-full text-ink-soft transition hover:bg-white/10 hover:text-ink"
+            className="relative grid size-9 place-items-center rounded-full text-ink-soft transition hover:bg-hover hover:text-ink"
           >
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" />
@@ -139,7 +139,7 @@ export function AppHeader({ onMap = false }: { onMap?: boolean }) {
         <Link
           to="/settings"
           aria-label="Settings and profile"
-          className="flex items-center gap-2 rounded-full py-1 pr-3 pl-1 text-sm text-ink-soft transition hover:bg-white/10 hover:text-ink"
+          className="flex items-center gap-2 rounded-full py-1 pr-3 pl-1 text-sm text-ink-soft transition hover:bg-hover hover:text-ink"
         >
           <Avatar user={user} size={30} />
           <span className="hidden sm:inline">{user?.username}</span>

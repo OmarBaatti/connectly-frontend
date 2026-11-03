@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -25,7 +25,7 @@ function backend(profile: unknown) {
     'fetch',
     vi.fn(async (request: Request) => {
       const url = new URL(request.url)
-      if (url.pathname === '/api/people') return json(url.searchParams.get('scope') === 'NEARBY' ? nearby : everyone)
+      if (url.pathname === '/api/people') return json(url.searchParams.get('maxDistanceKm') ? nearby : everyone)
       if (url.pathname.startsWith('/api/users/')) return json(profile)
       return json({})
     }),
@@ -60,12 +60,13 @@ describe('PeoplePanel with real backend responses', () => {
     expect(screen.getByText(`${everyone.totalElements} people`)).toBeInTheDocument()
   })
 
-  it('shows distances in the nearby view', async () => {
+  it('shows distances when filtering by distance', async () => {
     backend(placedProfile)
     renderPanel()
     await screen.findByRole('list', { name: 'People list' })
 
-    await userEvent.click(screen.getByRole('button', { name: 'Near me' }))
+    await userEvent.click(screen.getByRole('button', { name: /^Filters/ }))
+    fireEvent.change(screen.getByRole('slider', { name: 'Distance' }), { target: { value: '5' } })
 
     const first = (await screen.findAllByText(/ km$/))[0]
     expect(first).toBeInTheDocument()

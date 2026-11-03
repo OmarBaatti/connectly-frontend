@@ -52,6 +52,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/users/me/interests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["mine"];
+        put: operations["replace"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/rooms/{roomId}/messages/{messageId}/reactions": {
         parameters: {
             query?: never;
@@ -603,7 +619,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["mine"];
+        get: operations["mine_1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -667,7 +683,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["mine_1"];
+        get: operations["mine_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -836,6 +852,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/map/people": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["people_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/friends": {
         parameters: {
             query?: never;
@@ -971,6 +1003,16 @@ export interface components {
             /** Format: date-time */
             positionChangeAllowedAfter?: string;
         };
+        ReplaceRequest: {
+            categoryIds: number[];
+        };
+        InterestResponse: {
+            /** Format: int64 */
+            id?: number;
+            name?: string;
+            emoji?: string;
+            imageUrl?: string;
+        };
         ReactionRequest: {
             emoji: string;
         };
@@ -1010,6 +1052,8 @@ export interface components {
         };
         MessageContentRequest: {
             content: string;
+            /** Format: int64 */
+            replyToId?: number;
         };
         AuthorResponse: {
             /** Format: int64 */
@@ -1035,6 +1079,14 @@ export interface components {
             editedAt?: string;
             author?: components["schemas"]["AuthorResponse"];
             reactions?: components["schemas"]["ReactionCount"][];
+            replyTo?: components["schemas"]["ReplyPreview"];
+        };
+        ReplyPreview: {
+            /** Format: int64 */
+            id?: number;
+            authorName?: string;
+            excerpt?: string;
+            deleted?: boolean;
         };
         ReportRequest: {
             reason: string;
@@ -1169,6 +1221,7 @@ export interface components {
             editedAt?: string;
             sender?: components["schemas"]["UserSummary"];
             reactions?: components["schemas"]["ReactionCount"][];
+            replyTo?: components["schemas"]["ReplyPreview"];
         };
         RegisterRequest: {
             /** Format: email */
@@ -1242,6 +1295,7 @@ export interface components {
             online?: boolean;
             /** @enum {string} */
             relationship?: "NONE" | "FRIENDS" | "REQUEST_SENT" | "REQUEST_RECEIVED";
+            interests?: components["schemas"]["InterestResponse"][];
         };
         NearbyUserResponse: {
             /** Format: int64 */
@@ -1606,6 +1660,16 @@ export interface components {
             username?: string;
             profileImageUrl?: string;
         };
+        MapPoint: {
+            /** Format: int64 */
+            id?: number;
+            username?: string;
+            profileImageUrl?: string;
+            /** Format: double */
+            latitude?: number;
+            /** Format: double */
+            longitude?: number;
+        };
         FriendResponse: {
             user?: components["schemas"]["UserSummary"];
             /** Format: date-time */
@@ -1829,6 +1893,50 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    mine: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["InterestResponse"][];
+                };
+            };
+        };
+    };
+    replace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReplaceRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["InterestResponse"][];
+                };
             };
         };
     };
@@ -2994,7 +3102,7 @@ export interface operations {
             };
         };
     };
-    mine: {
+    mine_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -3085,7 +3193,7 @@ export interface operations {
             };
         };
     };
-    mine_1: {
+    mine_2: {
         parameters: {
             query?: {
                 page?: number;
@@ -3136,6 +3244,10 @@ export interface operations {
                 radiusKm?: number;
                 countryCode?: string;
                 regionCode?: string;
+                maxDistanceKm?: number;
+                interests?: number[];
+                friendsOnly?: boolean;
+                onlineOnly?: boolean;
                 page?: number;
                 size?: number;
             };
@@ -3340,6 +3452,26 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["MapPin"][];
+                };
+            };
+        };
+    };
+    people_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MapPoint"][];
                 };
             };
         };

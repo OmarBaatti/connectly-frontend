@@ -9,7 +9,7 @@ export function PersonAvatar({ username, profileImageUrl, online, size = 40 }: {
         <span
           role="img"
           aria-label="Online"
-          className="absolute right-0 bottom-0 size-3 rounded-full bg-[#3ddc84] ring-2 ring-[var(--glass-strong)]"
+          className="absolute right-0 bottom-0 size-3 rounded-full bg-[#3ddc84] ring-2 ring-[var(--surface)]"
         />
       )}
     </span>

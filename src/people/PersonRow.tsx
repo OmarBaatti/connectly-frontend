@@ -9,7 +9,7 @@ export function PersonRow({ person, onOpen }: { person: Person; onOpen: () => vo
       <button
         type="button"
         onClick={onOpen}
-        className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition hover:bg-white/10 focus-visible:bg-white/10"
+        className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition hover:bg-hover focus-visible:bg-hover"
       >
         <PersonAvatar username={person.username} profileImageUrl={person.profileImageUrl} online={person.online} />
         <span className="min-w-0 flex-1">

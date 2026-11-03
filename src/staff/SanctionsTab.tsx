@@ -8,12 +8,12 @@ import { useBans, useLiftMute, useMutes, useUnban } from './useStaff'
 function MuteRow({ mute }: { mute: Mute }) {
   const lift = useLiftMute()
   return (
-    <li className="flex flex-col gap-1 rounded-2xl border border-edge bg-white/5 p-4">
+    <li className="flex flex-col gap-1 rounded-2xl border border-edge bg-hover/60 p-4">
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-medium">{mute.user.username}</span>
-        <span className={`rounded-full px-2 py-0.5 text-[11px] ${mute.active ? 'bg-danger/15 text-danger' : 'bg-white/10 text-ink-soft'}`}>{mute.active ? `until ${formatFull(mute.expiresAt)}` : `ended ${formatFull(mute.expiresAt)}`}</span>
+        <span className={`rounded-full px-2 py-0.5 text-[11px] ${mute.active ? 'bg-danger/15 text-danger' : 'bg-hover text-ink-soft'}`}>{mute.active ? `until ${formatFull(mute.expiresAt)}` : `ended ${formatFull(mute.expiresAt)}`}</span>
         {mute.active && (
-          <button type="button" disabled={lift.isPending} onClick={() => lift.mutate(mute.user.id)} aria-label={`Lift the mute of ${mute.user.username}`} className="ml-auto rounded-full border border-edge px-3 py-1 text-xs transition hover:bg-white/10 disabled:opacity-60">
+          <button type="button" disabled={lift.isPending} onClick={() => lift.mutate(mute.user.id)} aria-label={`Lift the mute of ${mute.user.username}`} className="ml-auto rounded-full border border-edge px-3 py-1 text-xs transition hover:bg-hover disabled:opacity-60">
             Lift
           </button>
         )}
@@ -34,12 +34,12 @@ function MuteRow({ mute }: { mute: Mute }) {
 function BanRow({ ban }: { ban: Ban }) {
   const unban = useUnban()
   return (
-    <li className="flex flex-col gap-1 rounded-2xl border border-edge bg-white/5 p-4">
+    <li className="flex flex-col gap-1 rounded-2xl border border-edge bg-hover/60 p-4">
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-medium">{ban.user.username}</span>
-        <span className={`rounded-full px-2 py-0.5 text-[11px] ${ban.active ? 'bg-danger/15 text-danger' : 'bg-white/10 text-ink-soft'}`}>{ban.active ? 'banned' : `lifted ${formatFull(ban.liftedAt ?? ban.createdAt)}`}</span>
+        <span className={`rounded-full px-2 py-0.5 text-[11px] ${ban.active ? 'bg-danger/15 text-danger' : 'bg-hover text-ink-soft'}`}>{ban.active ? 'banned' : `lifted ${formatFull(ban.liftedAt ?? ban.createdAt)}`}</span>
         {ban.active && (
-          <button type="button" disabled={unban.isPending} onClick={() => unban.mutate(ban.user.id)} aria-label={`Unban ${ban.user.username}`} className="ml-auto rounded-full border border-edge px-3 py-1 text-xs transition hover:bg-white/10 disabled:opacity-60">
+          <button type="button" disabled={unban.isPending} onClick={() => unban.mutate(ban.user.id)} aria-label={`Unban ${ban.user.username}`} className="ml-auto rounded-full border border-edge px-3 py-1 text-xs transition hover:bg-hover disabled:opacity-60">
             Unban
           </button>
         )}
@@ -81,7 +81,7 @@ export function SanctionsTab() {
               setMutePage(0)
               setBanPage(0)
             }}
-            className={`rounded-full px-3.5 py-1.5 text-sm transition ${activeOnly === option.value ? 'bg-brand/25 font-medium text-ink' : 'border border-edge text-ink-soft hover:bg-white/10 hover:text-ink'}`}
+            className={`rounded-full px-3.5 py-1.5 text-sm transition ${activeOnly === option.value ? 'bg-brand/25 font-medium text-ink' : 'border border-edge text-ink-soft hover:bg-hover hover:text-ink'}`}
           >
             {option.label}
           </button>

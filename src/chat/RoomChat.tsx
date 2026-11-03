@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { useSession } from '../auth/session'
 import { Composer } from './Composer'
 import { MessageList } from './MessageList'
+import type { ChatMessage } from './types'
 import { useAllowedReactions, useRoomChat } from './useRoomChat'
 
 function Skeleton() {
@@ -8,10 +10,10 @@ function Skeleton() {
     <div aria-label="Loading messages" role="status" className="flex flex-1 flex-col gap-4 p-4">
       {[0, 1, 2, 3].map((i) => (
         <div key={i} className="flex animate-pulse gap-3">
-          <div className="size-8 rounded-full bg-white/10" />
+          <div className="size-8 rounded-full bg-hover" />
           <div className="flex-1 space-y-2">
-            <div className="h-3 w-1/3 rounded bg-white/10" />
-            <div className="h-3 w-5/6 rounded bg-white/10" />
+            <div className="h-3 w-1/3 rounded bg-hover" />
+            <div className="h-3 w-5/6 rounded bg-hover" />
           </div>
         </div>
       ))}
@@ -24,6 +26,7 @@ export function RoomChat({ roomId, name }: { roomId: number; name: string }) {
   const user = useSession((s) => s.user)
   const { chat, loadOlder, post, edit, deleteMessage, react, report } = useRoomChat(roomId)
   const reactions = useAllowedReactions().data ?? []
+  const [replying, setReplying] = useState<ChatMessage | null>(null)
 
   if (chat.isPending) return <Skeleton />
   if (!chat.data) {
@@ -32,7 +35,7 @@ export function RoomChat({ roomId, name }: { roomId: number; name: string }) {
         <p role="alert" className="text-danger">
           The messages could not be loaded.
         </p>
-        <button type="button" onClick={() => void chat.refetch()} className="rounded-xl border border-edge px-4 py-2 transition hover:bg-white/10">
+        <button type="button" onClick={() => void chat.refetch()} className="rounded-xl border border-edge px-4 py-2 transition hover:bg-hover">
           Try again
         </button>
       </div>
@@ -54,9 +57,18 @@ export function RoomChat({ roomId, name }: { roomId: number; name: string }) {
         onDelete={(message) => deleteMessage.mutateAsync(message.id)}
         onReact={(message, emoji) => react.mutateAsync({ message, emoji })}
         onReport={(message, reason) => report.mutateAsync({ messageId: message.id, reason })}
+        onReply={setReplying}
         emptyText={`No messages yet. Be the first to write in ${name}.`}
       />
-      <Composer onSend={(content) => post.mutateAsync(content)} placeholder={`Message ${name}`} />
+      <Composer
+        onSend={async (content) => {
+          await post.mutateAsync({ content, replyToId: replying?.id })
+          setReplying(null)
+        }}
+        placeholder={`Message ${name}`}
+        replyingTo={replying}
+        onCancelReply={() => setReplying(null)}
+      />
     </>
   )
 }

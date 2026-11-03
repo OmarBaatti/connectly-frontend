@@ -1,4 +1,4 @@
-import type { MapPin } from './types'
+import type { MapPerson } from './cluster'
 
 const initial = (name: string) => name.charAt(0).toUpperCase() || '?'
 
@@ -39,11 +39,11 @@ function pin(kind: string, button: HTMLButtonElement): HTMLElement {
 }
 
 /** A single person: their photo (or initial) in a ring. */
-export function personElement(user: NonNullable<MapPin['user']>): HTMLElement {
+export function personElement(user: Pick<MapPerson, 'username' | 'profileImageUrl'> & { id?: number }): HTMLElement {
   const button = document.createElement('button')
   button.setAttribute('aria-label', `${user.username} on the map`)
-  button.classList.add('block', 'rounded-full', 'border-2', 'border-brand', 'bg-glass-strong', 'p-0.5', 'shadow-glass')
-  button.append(avatar(user.username, user.profileImageUrl, 30))
+  button.classList.add('block', 'rounded-full', 'ring-2', 'ring-white', 'shadow-md')
+  button.append(avatar(user.username, user.profileImageUrl, 34))
   return pin('person', button)
 }
 
@@ -52,9 +52,10 @@ export function clusterElement(count: number): HTMLElement {
   const size = Math.round(Math.min(72, 38 + Math.log2(count) * 7))
   const button = document.createElement('button')
   button.setAttribute('aria-label', `${count} people, zoom in`)
-  button.classList.add('glass', 'grid', 'place-items-center', 'rounded-full', 'font-semibold', 'text-ink')
+  button.classList.add('grid', 'place-items-center', 'rounded-full', 'font-semibold', 'ring-2', 'ring-white', 'shadow-md')
   button.style.width = button.style.height = `${size}px`
-  button.style.background = 'color-mix(in oklab, var(--accent) 58%, transparent)'
+  button.style.background = 'var(--accent)'
+  button.style.color = 'var(--accent-ink)'
   button.textContent = count > 999 ? `${Math.round(count / 100) / 10}k` : String(count)
   return pin('cluster', button)
 }
@@ -66,10 +67,10 @@ export function ownElement(username: string, image: string | undefined): HTMLEle
   element.setAttribute('aria-label', 'Your place on the map')
   element.className = 'flex flex-col items-center'
   const ring = document.createElement('span')
-  ring.className = 'own-pin-ring rounded-full border-[3px] border-brand bg-glass-strong p-0.5'
+  ring.className = 'own-pin-ring rounded-full ring-2 ring-white'
   ring.append(avatar(username, image, 36))
   const label = document.createElement('span')
-  label.className = 'glass mt-1 rounded-full px-2 py-0.5 text-[0.65rem] font-semibold'
+  label.className = 'mt-1 rounded-full border border-line bg-surface px-2 py-0.5 text-[0.65rem] font-semibold shadow'
   label.textContent = 'You'
   element.append(ring, label)
   return element

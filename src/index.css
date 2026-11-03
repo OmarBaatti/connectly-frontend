@@ -17,6 +17,10 @@
   --glass: rgba(17, 36, 66, 0.55);
   --glass-strong: rgba(14, 30, 56, 0.78);
   --glass-edge: rgba(150, 205, 255, 0.18);
+  --surface: #0f1b2e;
+  --surface-2: #162741;
+  --line: rgba(150, 190, 235, 0.16);
+  --hover: rgba(150, 190, 235, 0.12);
   --ink: #e8f2ff;
   --ink-soft: #9db6d3;
   --accent: #7cc8ff;
@@ -31,6 +35,10 @@
   --glass: rgba(255, 255, 255, 0.55);
   --glass-strong: rgba(255, 255, 255, 0.82);
   --glass-edge: rgba(40, 120, 200, 0.22);
+  --surface: #ffffff;
+  --surface-2: #eef5fd;
+  --line: rgba(20, 70, 130, 0.14);
+  --hover: rgba(20, 90, 170, 0.08);
   --ink: #0b2540;
   --ink-soft: #4a6a8a;
   --accent: #1d8fe0;
@@ -44,6 +52,10 @@
   --color-glass: var(--glass);
   --color-glass-strong: var(--glass-strong);
   --color-edge: var(--glass-edge);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-hover: var(--hover);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-brand: var(--accent);
@@ -76,11 +88,10 @@ body {
 }
 
 .glass-strong {
-  background: var(--glass-strong);
-  border: 1px solid var(--glass-edge);
+  /* Solid, for anything that is read or typed into: dialogs, forms, menus. Glass is only for small chrome on the map. */
+  background: var(--surface);
+  border: 1px solid var(--line);
   box-shadow: var(--shadow);
-  backdrop-filter: blur(24px) saturate(150%);
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
 }
 
 /* MapLibre's own controls get the same frosted look as our panels. */

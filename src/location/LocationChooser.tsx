@@ -67,7 +67,7 @@ export function LocationChooser({ onDone }: { onDone?: () => void }) {
           <label
             key={option.id}
             className={`flex cursor-pointer gap-3 rounded-2xl border p-3.5 transition ${
-              mode === option.id ? 'border-brand bg-brand/10' : 'border-edge hover:bg-white/5'
+              mode === option.id ? 'border-brand bg-brand/10' : 'border-edge hover:bg-hover/60'
             }`}
           >
             <input

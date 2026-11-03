@@ -1,6 +1,7 @@
 import { describeError } from '../api/errors'
 import { Button, FormMessage } from '../components/Button'
 import { useMapStore } from '../map/mapStore'
+import { SubjectIcon } from '../subjects/SubjectIcon'
 import { PersonAvatar } from './PersonAvatar'
 import { placeOf } from './types'
 import { useStartConversation } from '../social/useSocial'
@@ -21,7 +22,7 @@ export function ProfileView({ id, onBack }: { id: number; onBack: () => void }) 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="px-3 pt-3">
-        <button type="button" onClick={onBack} className="rounded-lg px-2 py-1 text-sm text-ink-soft transition hover:bg-white/10 hover:text-ink">
+        <button type="button" onClick={onBack} className="rounded-lg px-2 py-1 text-sm text-ink-soft transition hover:bg-hover hover:text-ink">
           ← People
         </button>
       </div>
@@ -45,6 +46,16 @@ export function ProfileView({ id, onBack }: { id: number; onBack: () => void }) 
             {person.firstName && <p className="text-sm text-ink-soft">{person.firstName}</p>}
           </div>
           <p className="text-sm">{person.online ? <span className="text-[#3ddc84]">Online now</span> : <span className="text-ink-soft">Offline</span>}</p>
+          {(person.interests?.length ?? 0) > 0 && (
+            <ul aria-label="Interests" className="flex flex-wrap justify-center gap-1.5">
+              {person.interests?.map((interest) => (
+                <li key={interest.id} className="flex items-center gap-1.5 rounded-full border border-line bg-surface-2 py-0.5 pr-2.5 pl-1 text-xs">
+                  <SubjectIcon subject={{ name: interest.name ?? '', emoji: interest.emoji ?? undefined, imageUrl: interest.imageUrl ?? undefined }} size={20} />
+                  {interest.name}
+                </li>
+              ))}
+            </ul>
+          )}
           <dl className="grid w-full grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-left text-sm">
             <dt className="text-ink-soft">Place</dt>
             <dd>{place || 'Not shared'}</dd>

@@ -57,7 +57,7 @@ export function LocationPicker({ map }: { map: MapLibreMap | null }) {
   return (
     <section
       aria-label="Choose your place"
-      className="glass-strong pointer-events-auto absolute top-24 left-1/2 z-20 w-[min(26rem,calc(100vw-2rem))] -translate-x-1/2 rounded-2xl p-4"
+      className="glass-strong pointer-events-auto absolute top-16 left-1/2 z-20 w-[min(26rem,calc(100vw-2rem))] -translate-x-1/2 rounded-2xl p-4"
     >
       {point ? (
         <div className="flex flex-col gap-3">

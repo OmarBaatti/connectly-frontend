@@ -32,7 +32,7 @@ export function SubjectsMenu() {
   const failed = subjects.isError && !subjects.data
 
   return (
-    <div ref={root} className="pointer-events-none absolute top-[5.25rem] right-4 z-20 flex max-h-[calc(100%-8rem)] flex-col items-end gap-2">
+    <div ref={root} className="pointer-events-none absolute top-3 right-3 z-20 flex max-h-[calc(100%-1.5rem)] flex-col items-end gap-2">
       <button
         type="button"
         aria-label="Subjects"
@@ -40,7 +40,7 @@ export function SubjectsMenu() {
         aria-controls="subjects-list"
         title={failed ? 'Subjects could not be loaded. Click to try again.' : 'Subjects'}
         onClick={() => (failed ? void subjects.refetch() : setOpen((value) => !value))}
-        className={`glass pointer-events-auto grid size-12 shrink-0 place-items-center rounded-full transition hover:scale-105 ${
+        className={`glass-strong pointer-events-auto grid size-12 shrink-0 place-items-center rounded-full transition hover:scale-105 ${
           current || open ? 'border-brand ring-2 ring-brand/60' : ''
         } ${failed ? 'opacity-60' : ''}`}
       >
@@ -76,15 +76,15 @@ export function SubjectsMenu() {
                   }}
                   className="group flex items-center gap-2"
                 >
-                  <span className="glass rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap">{subject.name}</span>
-                  <span className={`glass grid size-11 place-items-center rounded-full transition group-hover:scale-105 ${active ? 'border-brand ring-2 ring-brand/70' : ''}`}>
+                  <span className="glass-strong rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap">{subject.name}</span>
+                  <span className={`glass-strong grid size-11 place-items-center rounded-full transition group-hover:scale-105 ${active ? 'border-brand ring-2 ring-brand/70' : ''}`}>
                     <SubjectIcon subject={subject} size={32} />
                   </span>
                 </button>
               </li>
             )
           })}
-          {subjects.data.length === 0 && <li className="glass rounded-full px-3 py-1 text-xs text-ink-soft">No subjects yet</li>}
+          {subjects.data.length === 0 && <li className="glass-strong rounded-full px-3 py-1 text-xs text-ink-soft">No subjects yet</li>}
         </ul>
       )}
     </div>

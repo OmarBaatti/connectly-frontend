@@ -2,37 +2,17 @@ import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tansta
 import { useEffect, useState } from 'react'
 import { api } from '../api/client'
 import { request } from '../api/request'
-import { toPerson, type PeopleScope } from './types'
-
-export interface PeopleQuery {
-  q: string
-  scope: PeopleScope
-  countryCode?: string
-  regionCode?: string
-}
+import { toQuery, type PeopleFilters } from './filters'
+import { toPerson } from './types'
 
 const PAGE_SIZE = 20
 
 /** The people list, a page at a time. Refreshed every 20 seconds so online status stays current. */
-export function usePeople(query: PeopleQuery) {
+export function usePeople(filters: PeopleFilters) {
   return useInfiniteQuery({
-    queryKey: ['people', query],
+    queryKey: ['people', filters],
     initialPageParam: 0,
-    queryFn: ({ pageParam }) =>
-      request(
-        api.GET('/api/people', {
-          params: {
-            query: {
-              q: query.q || undefined,
-              scope: query.scope,
-              countryCode: query.countryCode,
-              regionCode: query.regionCode,
-              page: pageParam,
-              size: PAGE_SIZE,
-            },
-          },
-        }),
-      ),
+    queryFn: ({ pageParam }) => request(api.GET('/api/people', { params: { query: toQuery(filters, pageParam, PAGE_SIZE) } })),
     getNextPageParam: (last) => {
       const next = (last?.page ?? 0) + 1
       return next < (last?.totalPages ?? 0) ? next : undefined

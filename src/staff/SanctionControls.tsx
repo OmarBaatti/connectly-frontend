@@ -11,7 +11,7 @@ interface Props {
   status?: { banned: boolean; mutedUntil?: string }
 }
 
-const small = 'rounded-full border border-edge px-3 py-1 text-xs transition hover:bg-white/10 disabled:opacity-60'
+const small = 'rounded-full border border-edge px-3 py-1 text-xs transition hover:bg-hover disabled:opacity-60'
 
 /** Mute and ban buttons for one person, with the short form each needs. The server decides who may sanction whom. */
 export function SanctionControls({ userId, username, status }: Props) {

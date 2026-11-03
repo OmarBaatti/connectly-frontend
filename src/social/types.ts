@@ -1,6 +1,6 @@
 import type { components } from '../api/schema'
 import type { ChatMessage } from '../chat/types'
-import { toReactions } from '../chat/types'
+import { toReactions, toReply } from '../chat/types'
 
 type Schemas = components['schemas']
 
@@ -93,6 +93,7 @@ export function toDirectMessage(raw: Wire<Schemas['DirectMessageResponse']>): Ch
     editedAt: raw.editedAt ?? undefined,
     author: sender,
     reactions: toReactions(raw.reactions),
+    replyTo: toReply(raw.replyTo),
   }
 }
 

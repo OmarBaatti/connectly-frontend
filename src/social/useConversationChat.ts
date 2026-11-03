@@ -51,8 +51,8 @@ export function useConversationChat(conversationId: number) {
   const refreshInbox = () => void queryClient.invalidateQueries({ queryKey: ['inbox'] })
 
   const post = useMutation({
-    mutationFn: async (content: string) => {
-      const created = await request(api.POST('/api/conversations/{conversationId}/messages', { params: { path: { conversationId } }, body: { content } }))
+    mutationFn: async ({ content, replyToId }: { content: string; replyToId?: number }) => {
+      const created = await request(api.POST('/api/conversations/{conversationId}/messages', { params: { path: { conversationId } }, body: { content, replyToId } }))
       if (created) change((messages) => append(messages, toDirectMessage(created)))
     },
     onSuccess: refreshInbox,

@@ -1,18 +1,11 @@
 import { Marker, type Map as MapLibreMap } from 'maplibre-gl'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { useSession } from '../auth/session'
 import { useMyLocation } from '../location/useMyLocation'
+import { usePeopleOnMap } from './usePeopleOnMap'
 import { usePeopleUi } from '../people/peopleUi'
+import { drawnFor, type Drawn, type Index } from './cluster'
 import { clusterElement, ownElement, personElement } from './elements'
-import type { MapPin } from './types'
-import { usePins } from './usePins'
-import { viewportOf, type Viewport } from './viewport'
-
-/** After the map stops moving, wait this long before asking for the pins of the new view. */
-const SETTLE_MS = 250
-
-/** Same key, same marker: a pin that did not change is left alone instead of being redrawn. */
-const keyOf = (pin: MapPin) => `${pin.user ? `u${pin.user.id}` : 'c'}@${pin.latitude.toFixed(4)},${pin.longitude.toFixed(4)}#${pin.count}`
 
 function remove(marker: Marker) {
   try {
@@ -22,63 +15,61 @@ function remove(marker: Marker) {
   }
 }
 
+/** Zooms in on a group just far enough for it to fall apart. */
+function zoomInto(map: MapLibreMap, pin: Drawn) {
+  map.easeTo({ center: [pin.longitude, pin.latitude], zoom: Math.min((pin.splitsAt ?? map.getZoom() + 2) + 0.2, 17), duration: 500 })
+}
+
 /**
- * Draws the people on the map: a photo for one person, a counted bubble for several close together (zoom in on
- * click), and a highlighted pin for yourself. The server does the grouping; this asks again when the map stops
- * moving. Renders nothing itself.
+ * Draws the people on the map: a photo for one person, a counted bubble for several who are close together (click to
+ * zoom in), and a highlighted pin for yourself. Everyone is fetched once and grouped here, so the grouping follows
+ * the map as it moves with no request and no delay.
  */
 export function PinLayer({ map }: { map: MapLibreMap | null }) {
-  const [viewport, setViewport] = useState<Viewport | null>(null)
-  const pins = usePins(viewport).data
+  const { index } = usePeopleOnMap(map)
   const me = useMyLocation().data
   const user = useSession((s) => s.user)
   const markers = useRef(new Map<string, Marker>())
-  const ownMarker = useRef<Marker | null>(null)
 
-  // --- what is on screen
+  // --- the people: redrawn from the browser's own index whenever the map moves or the people change
   useEffect(() => {
-    if (!map) return
-    let timer: ReturnType<typeof setTimeout> | undefined
-    const update = () => setViewport(viewportOf(map.getBounds(), map.getZoom()))
-    const soon = () => {
-      clearTimeout(timer)
-      timer = setTimeout(update, SETTLE_MS)
-    }
-    update()
-    map.on('moveend', soon)
-    return () => {
-      clearTimeout(timer)
-      map.off('moveend', soon)
-    }
-  }, [map])
-
-  // --- the people
-  useEffect(() => {
-    if (!map || !pins) return
+    if (!map || !index) return
     const shown = markers.current
-    const wanted = new Map(pins.map((pin) => [keyOf(pin), pin]))
+    let frame = 0
 
-    for (const [key, marker] of shown) {
-      if (wanted.has(key)) continue
-      remove(marker)
-      shown.delete(key)
+    const draw = (source: Index) => {
+      frame = 0
+      const bounds = map.getBounds()
+      const wanted = new Map(drawnFor(source, { west: bounds.getWest(), south: bounds.getSouth(), east: bounds.getEast(), north: bounds.getNorth(), zoom: map.getZoom() }).map((pin) => [pin.key, pin]))
+      for (const [key, marker] of shown) {
+        if (wanted.has(key)) continue
+        remove(marker)
+        shown.delete(key)
+      }
+      for (const [key, pin] of wanted) {
+        if (shown.has(key)) continue
+        const element = pin.person ? personElement(pin.person) : clusterElement(pin.count)
+        element.addEventListener('click', (event) => {
+          event.stopPropagation()
+          if (pin.person) usePeopleUi.getState().openProfile(pin.person.id)
+          else zoomInto(map, pin)
+        })
+        shown.set(key, new Marker({ element }).setLngLat([pin.longitude, pin.latitude]).addTo(map))
+      }
     }
-    for (const [key, pin] of wanted) {
-      if (shown.has(key)) continue
-      const person = pin.count === 1 ? pin.user : undefined
-      const element = person ? personElement(person) : clusterElement(pin.count)
-      element.addEventListener('click', (event) => {
-        event.stopPropagation()
-        if (person) {
-          // A person's pin opens their card in the people panel.
-          usePeopleUi.getState().openProfile(person.id)
-        } else {
-          map.easeTo({ center: [pin.longitude, pin.latitude], zoom: Math.min(map.getZoom() + 2.5, 16), duration: 600 })
-        }
-      })
-      shown.set(key, new Marker({ element }).setLngLat([pin.longitude, pin.latitude]).addTo(map))
+    const soon = () => {
+      if (!frame) frame = requestAnimationFrame(() => draw(index))
     }
-  }, [map, pins])
+
+    draw(index)
+    map.on('move', soon)
+    return () => {
+      map.off('move', soon)
+      if (frame) cancelAnimationFrame(frame)
+      for (const marker of shown.values()) remove(marker)
+      shown.clear()
+    }
+  }, [map, index])
 
   // --- you
   const visible = me?.mode === 'SHIFTED' && me.latitude != null && me.longitude != null
@@ -91,21 +82,8 @@ export function PinLayer({ map }: { map: MapLibreMap | null }) {
     const element = ownElement(username, photo)
     const marker = new Marker({ element }).setLngLat([ownLng, ownLat]).addTo(map)
     marker.getElement().style.zIndex = '2'
-    ownMarker.current = marker
-    return () => {
-      remove(marker)
-      ownMarker.current = null
-    }
+    return () => remove(marker)
   }, [map, ownLat, ownLng, username, photo])
-
-  // --- clean up when the map is replaced (a theme change) or the page closes
-  useEffect(() => {
-    const shown = markers.current
-    return () => {
-      for (const marker of shown.values()) remove(marker)
-      shown.clear()
-    }
-  }, [map])
 
   return null
 }

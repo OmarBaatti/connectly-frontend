@@ -16,6 +16,7 @@ interface Props {
   onDelete: (message: ChatMessage) => Promise<unknown>
   onReact: (message: ChatMessage, emoji: string) => Promise<unknown>
   onReport: (message: ChatMessage, reason: string) => Promise<unknown>
+  onReply?: (message: ChatMessage) => void
   emptyText: string
 }
 
@@ -27,7 +28,7 @@ const NEAR_BOTTOM = 80
  * read, nothing moves and a button offers to jump down. Loading older messages keeps what you were reading in place.
  */
 export function MessageList(props: Props) {
-  const { messages, viewerId, canModerate, reactions, hasMoreOlder, loadingOlder, onLoadOlder, onEdit, onDelete, onReact, onReport, emptyText } = props
+  const { messages, viewerId, canModerate, reactions, hasMoreOlder, loadingOlder, onLoadOlder, onEdit, onDelete, onReact, onReport, onReply, emptyText } = props
   const scroller = useRef<HTMLDivElement>(null)
   const atBottom = useRef(true)
   const last = useRef<{ first?: number; last?: number; height: number }>({ height: 0 })
@@ -49,6 +50,15 @@ export function MessageList(props: Props) {
     last.current = { first, last: newest?.id, height: el.scrollHeight }
   }, [messages, viewerId])
 
+  /** Brings a quoted message into view and flashes it, if it is among the loaded ones. */
+  function jumpTo(messageId: number) {
+    const target = scroller.current?.querySelector<HTMLElement>(`[data-message-id="${messageId}"]`)
+    if (!target) return
+    target.scrollIntoView({ block: 'center', behavior: 'smooth' })
+    target.classList.add('bg-brand/20')
+    setTimeout(() => target.classList.remove('bg-brand/20'), 1400)
+  }
+
   function onScroll() {
     const el = scroller.current
     if (!el) return
@@ -65,7 +75,7 @@ export function MessageList(props: Props) {
               type="button"
               disabled={loadingOlder}
               onClick={onLoadOlder}
-              className="rounded-full border border-edge px-3 py-1 text-xs text-ink-soft transition hover:bg-white/10 hover:text-ink disabled:opacity-60"
+              className="rounded-full border border-edge px-3 py-1 text-xs text-ink-soft transition hover:bg-hover hover:text-ink disabled:opacity-60"
             >
               {loadingOlder ? 'Loading…' : 'Load earlier messages'}
             </button>
@@ -95,6 +105,8 @@ export function MessageList(props: Props) {
                     onDelete={() => onDelete(message)}
                     onReact={(emoji) => onReact(message, emoji)}
                     onReport={(reason) => onReport(message, reason)}
+                    onReply={onReply ? () => onReply(message) : undefined}
+                    onJumpTo={jumpTo}
                   />
                 </Fragment>
               )

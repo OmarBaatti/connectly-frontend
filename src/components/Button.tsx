@@ -4,7 +4,7 @@ type Variant = 'primary' | 'ghost' | 'danger'
 
 const STYLES: Record<Variant, string> = {
   primary: 'bg-brand text-brand-ink hover:brightness-110',
-  ghost: 'border border-edge text-ink hover:bg-white/10',
+  ghost: 'border border-edge text-ink hover:bg-hover',
   danger: 'border border-danger/60 text-danger hover:bg-danger/10',
 }
 

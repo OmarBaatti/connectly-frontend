@@ -65,8 +65,8 @@ export function useRoomChat(roomId: number) {
   })
 
   const post = useMutation({
-    mutationFn: async (content: string) => {
-      const created = await request(api.POST('/api/rooms/{roomId}/messages', { params: { path: { roomId } }, body: { content } }))
+    mutationFn: async ({ content, replyToId }: { content: string; replyToId?: number }) => {
+      const created = await request(api.POST('/api/rooms/{roomId}/messages', { params: { path: { roomId } }, body: { content, replyToId } }))
       if (created) change((messages) => append(messages, toMessage(created)))
     },
   })

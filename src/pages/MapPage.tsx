@@ -17,38 +17,40 @@ import { ZoneBreadcrumb } from '../zones/ZoneBreadcrumb'
 import { ZoneHover } from '../zones/ZoneHover'
 import { ZoneLayers } from '../zones/ZoneLayers'
 
-/** The home screen: a full-bleed map with glass panels floating above it. */
+/** The home screen: a bar on top, the map in the middle, and solid panels docked to its sides. */
 export function MapPage() {
   const theme = useTheme((s) => s.theme)
   const [map, setMap] = useState<MapLibreMap | null>(null)
 
   return (
-    <div className="relative h-full overflow-hidden">
-      <MapView
-        theme={theme}
-        onReady={(ready) => {
-          setMap(ready)
-          useMapStore.getState().setMap(ready)
-          // Only in builds made for the browser tests (VITE_E2E=1): lets them find where a place is on screen.
-          if (import.meta.env.VITE_E2E) (window as unknown as { __map: MapLibreMap | null }).__map = ready
-        }}
-      />
-      <ZoneLayers map={map} />
-      <PinLayer map={map} />
-      <div className="pointer-events-none absolute top-4 right-4 left-4 z-10 flex flex-col gap-2">
-        <div className="pointer-events-auto">
-          <AppHeader onMap />
+    <div className="flex h-full flex-col overflow-hidden bg-page">
+      <AppHeader onMap />
+      <div className="relative flex min-h-0 flex-1">
+        <PeoplePanel />
+        <InboxPanel />
+        <StatsPanel />
+        <div className="relative min-w-0 flex-1 overflow-hidden">
+          <MapView
+            theme={theme}
+            onReady={(ready) => {
+              setMap(ready)
+              useMapStore.getState().setMap(ready)
+              // Only in builds made for the browser tests (VITE_E2E=1): lets them find where a place is on screen.
+              if (import.meta.env.VITE_E2E) (window as unknown as { __map: MapLibreMap | null }).__map = ready
+            }}
+          />
+          <ZoneLayers map={map} />
+          <PinLayer map={map} />
+          <div className="pointer-events-none absolute top-3 left-3 z-10">
+            <ZoneBreadcrumb />
+          </div>
+          <LocationPicker map={map} />
+          <SubjectsMenu />
+          <ZoneHover />
         </div>
-        <ZoneBreadcrumb />
+        <ChatDrawer />
       </div>
-      <LocationPicker map={map} />
-      <SubjectsMenu />
-      <PeoplePanel />
-      <InboxPanel />
-      <StatsPanel />
-      <ChatDrawer />
       <SheetLayout />
-      <ZoneHover />
       <OnboardingDialog />
     </div>
   )

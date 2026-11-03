@@ -19,7 +19,7 @@ function List({ title, rows, unit }: { title: string; rows: { id: number; userna
       ) : (
         <ul className="flex flex-col gap-1">
           {rows.map((row) => (
-            <li key={row.id} className="flex justify-between rounded-xl bg-white/5 px-3 py-2 text-sm">
+            <li key={row.id} className="flex justify-between rounded-xl bg-hover/60 px-3 py-2 text-sm">
               <span>{row.username}</span>
               <span className="tabular-nums text-ink-soft">
                 {row.value} {unit}
@@ -64,7 +64,7 @@ function AdminPart() {
         <section aria-label="People by role" className="flex flex-col gap-1">
           <h3 className="text-sm font-medium text-ink-soft">People by role</h3>
           {Object.entries(o.usersByRole).map(([role, count]) => (
-            <p key={role} className="flex justify-between rounded-xl bg-white/5 px-3 py-2 text-sm">
+            <p key={role} className="flex justify-between rounded-xl bg-hover/60 px-3 py-2 text-sm">
               <span className="capitalize">{role.toLowerCase()}</span>
               <span className="tabular-nums text-ink-soft">{count}</span>
             </p>
@@ -73,7 +73,7 @@ function AdminPart() {
         <section aria-label="Location sharing" className="flex flex-col gap-1">
           <h3 className="text-sm font-medium text-ink-soft">How people share their location</h3>
           {Object.entries(o.usersByLocationMode).map(([mode, count]) => (
-            <p key={mode} className="flex justify-between rounded-xl bg-white/5 px-3 py-2 text-sm">
+            <p key={mode} className="flex justify-between rounded-xl bg-hover/60 px-3 py-2 text-sm">
               <span className="capitalize">{mode.toLowerCase().replace('_', ' ')}</span>
               <span className="tabular-nums text-ink-soft">{count}</span>
             </p>

@@ -23,7 +23,7 @@ export function SubjectIcon({ subject, size = 44 }: { subject: Pick<Subject, 'na
   }
   if (subject.emoji) {
     return (
-      <span aria-hidden style={style} className="grid shrink-0 place-items-center rounded-full bg-white/10 leading-none">
+      <span aria-hidden style={style} className="grid shrink-0 place-items-center rounded-full bg-hover leading-none">
         {subject.emoji}
       </span>
     )

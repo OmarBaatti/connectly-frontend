@@ -54,7 +54,12 @@ export function MapView({ theme, onReady }: { theme: Theme; onReady?: (map: MapL
         /* tiles unreachable: the page stays usable, the map area is simply empty */
       })
 
+    // Docked panels opening and closing change the map's width without a window resize, so it is told.
+    const watcher = new ResizeObserver(() => map?.resize())
+    watcher.observe(container.current)
+
     return () => {
+      watcher.disconnect()
       cancelled = true
       ready.current?.(null)
       map?.remove()

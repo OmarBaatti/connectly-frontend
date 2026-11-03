@@ -22,7 +22,7 @@ function ReportCard({ report }: { report: Report }) {
   const { message } = report
 
   return (
-    <li className="flex flex-col gap-3 rounded-2xl border border-edge bg-white/5 p-4">
+    <li className="flex flex-col gap-3 rounded-2xl border border-edge bg-hover/60 p-4">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-xs text-ink-soft">
         <span>
           Reported by <strong className="font-medium text-ink">{report.reporter.username}</strong> · {formatFull(report.createdAt)}
@@ -38,7 +38,7 @@ function ReportCard({ report }: { report: Report }) {
       <blockquote className="rounded-xl border-l-2 border-brand bg-black/15 px-3 py-2 text-sm">
         <p className="mb-1 text-xs text-ink-soft">
           {message.sender.username} · {message.kind === 'DIRECT' ? 'private message' : 'chat message'} · {formatFull(message.createdAt)}
-          {message.deleted && <span className="ml-2 rounded-full bg-white/10 px-2 py-0.5">deleted</span>}
+          {message.deleted && <span className="ml-2 rounded-full bg-hover px-2 py-0.5">deleted</span>}
         </p>
         <p className="break-words whitespace-pre-wrap">{message.content}</p>
       </blockquote>
@@ -61,7 +61,7 @@ function ReportCard({ report }: { report: Report }) {
             >
               Resolve
             </button>
-            <button type="button" disabled={busy} onClick={() => dismiss.mutate(report.id)} className="rounded-full border border-edge px-4 py-1.5 text-xs transition hover:bg-white/10 disabled:opacity-60">
+            <button type="button" disabled={busy} onClick={() => dismiss.mutate(report.id)} className="rounded-full border border-edge px-4 py-1.5 text-xs transition hover:bg-hover disabled:opacity-60">
               Dismiss
             </button>
           </div>
@@ -105,7 +105,7 @@ export function ReportsTab() {
               setStatus(s.id)
               setPage(0)
             }}
-            className={`rounded-full px-3.5 py-1.5 text-sm transition ${status === s.id ? 'bg-brand/25 font-medium text-ink' : 'border border-edge text-ink-soft hover:bg-white/10 hover:text-ink'}`}
+            className={`rounded-full px-3.5 py-1.5 text-sm transition ${status === s.id ? 'bg-brand/25 font-medium text-ink' : 'border border-edge text-ink-soft hover:bg-hover hover:text-ink'}`}
           >
             {s.label}
           </button>

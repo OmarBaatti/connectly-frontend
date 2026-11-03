@@ -47,7 +47,7 @@ function PeriodPicker({ value, onChange }: { value: Period; onChange: (p: Period
           type="button"
           aria-pressed={value === p}
           onClick={() => onChange(p)}
-          className={`rounded-full px-3 py-1 text-xs transition ${value === p ? 'bg-brand/25 font-medium text-ink' : 'border border-edge text-ink-soft hover:bg-white/10 hover:text-ink'}`}
+          className={`rounded-full px-3 py-1 text-xs transition ${value === p ? 'bg-brand/25 font-medium text-ink' : 'border border-edge text-ink-soft hover:bg-hover hover:text-ink'}`}
         >
           {p} days
         </button>
@@ -75,7 +75,7 @@ function BarRow({ label, sub, value, max, unit, onOpen, openLabel }: { label: Re
   return (
     <li className="relative overflow-hidden rounded-xl">
       {onOpen ? (
-        <button type="button" onClick={onOpen} aria-label={openLabel} className="relative block w-full px-3 py-2 text-left transition hover:bg-white/5">
+        <button type="button" onClick={onOpen} aria-label={openLabel} className="relative block w-full px-3 py-2 text-left transition hover:bg-hover/60">
           {content}
         </button>
       ) : (
@@ -114,7 +114,7 @@ function Here({ period }: { period: Period }) {
     return (
       <div className="flex flex-col items-center gap-3 p-6 text-center text-sm text-ink-soft">
         <p>Click a country or region on the map to see how active it is.</p>
-        <button type="button" onClick={() => select({ level: 'global' })} className="rounded-xl border border-edge px-4 py-2 text-ink transition hover:bg-white/10">
+        <button type="button" onClick={() => select({ level: 'global' })} className="rounded-xl border border-edge px-4 py-2 text-ink transition hover:bg-hover">
           Show the global numbers
         </button>
       </div>
@@ -300,7 +300,7 @@ export function StatsPanel() {
   return (
     <aside
       aria-label="Statistics"
-      className="glass-strong pointer-events-auto absolute top-[8.25rem] bottom-12 left-4 z-10 flex w-[min(22rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl max-md:top-auto max-md:right-2 max-md:bottom-2 max-md:left-2 max-md:h-[60dvh] max-md:w-auto"
+      className="relative flex h-full w-[24rem] shrink-0 flex-col overflow-hidden border-r border-line bg-surface max-md:absolute max-md:inset-x-0 max-md:bottom-0 max-md:z-30 max-md:h-[60dvh] max-md:w-auto max-md:rounded-t-3xl max-md:border-t max-md:border-r-0 max-md:shadow-glass"
     >
       <header className="flex flex-col gap-2 border-b border-edge p-3">
         <div className="flex items-center gap-2">
@@ -309,7 +309,7 @@ export function StatsPanel() {
             type="button"
             aria-label="Close statistics"
             onClick={close}
-            className="grid size-8 place-items-center rounded-full text-ink-soft transition hover:bg-white/10 hover:text-ink"
+            className="grid size-8 place-items-center rounded-full text-ink-soft transition hover:bg-hover hover:text-ink"
           >
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
               <path d="M6 6l12 12M18 6L6 18" />
@@ -324,7 +324,7 @@ export function StatsPanel() {
               role="tab"
               aria-selected={tab === t.id}
               onClick={() => setTab(t.id)}
-              className={`rounded-full px-3 py-1 text-xs transition ${tab === t.id ? 'bg-brand/25 font-medium text-ink' : 'text-ink-soft hover:bg-white/10 hover:text-ink'}`}
+              className={`rounded-full px-3 py-1 text-xs transition ${tab === t.id ? 'bg-brand/25 font-medium text-ink' : 'text-ink-soft hover:bg-hover hover:text-ink'}`}
             >
               {t.label}
             </button>

@@ -41,7 +41,7 @@ export function ChatDrawer() {
   return (
     <aside
       aria-label={`${title} chat`}
-      className="glass-strong pointer-events-auto absolute top-[5.25rem] right-[5rem] bottom-12 z-10 flex w-[min(26rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl max-md:top-auto max-md:right-2 max-md:bottom-2 max-md:left-2 max-md:h-[60dvh] max-md:w-auto"
+      className="relative flex h-full w-[26rem] shrink-0 flex-col overflow-hidden border-l border-line bg-surface max-md:absolute max-md:inset-x-0 max-md:bottom-0 max-md:z-30 max-md:h-[60dvh] max-md:w-auto max-md:rounded-t-3xl max-md:border-t max-md:border-l-0 max-md:shadow-glass"
     >
       <header className="flex items-center gap-3 border-b border-edge px-4 py-3">
         {selection.level === 'subject' && <SubjectIcon subject={selection.subject} size={36} />}
@@ -53,7 +53,7 @@ export function ChatDrawer() {
           type="button"
           aria-label="Close chat"
           onClick={() => select(NO_SELECTION)}
-          className="grid size-8 place-items-center rounded-full text-ink-soft transition hover:bg-white/10 hover:text-ink"
+          className="grid size-8 place-items-center rounded-full text-ink-soft transition hover:bg-hover hover:text-ink"
         >
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
             <path d="M6 6l12 12M18 6L6 18" />

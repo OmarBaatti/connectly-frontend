@@ -51,10 +51,10 @@ function UserRow({ user, isAdmin, isMe }: { user: StaffUser; isAdmin: boolean; i
   // The server only reports a mute that is still running.
   const muted = user.mutedUntil !== undefined
   return (
-    <li className="flex flex-col gap-3 rounded-2xl border border-edge bg-white/5 p-4">
+    <li className="flex flex-col gap-3 rounded-2xl border border-edge bg-hover/60 p-4">
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-medium">{user.username}</span>
-        {isMe && <span className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] text-ink-soft">you</span>}
+        {isMe && <span className="rounded-full bg-hover px-2 py-0.5 text-[11px] text-ink-soft">you</span>}
         {user.role !== 'USER' && <span className="rounded-full bg-brand/20 px-2 py-0.5 text-[11px] text-brand capitalize">{user.role.toLowerCase()}</span>}
         {user.banned && <span className="rounded-full bg-danger/15 px-2 py-0.5 text-[11px] text-danger">banned</span>}
         {muted && <span className="rounded-full bg-danger/15 px-2 py-0.5 text-[11px] text-danger">muted until {formatFull(user.mutedUntil!)}</span>}

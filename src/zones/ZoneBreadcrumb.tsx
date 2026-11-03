@@ -1,7 +1,7 @@
 import { useZoneStore } from './zoneStore'
 
 function Chip({ label, active, onClick }: { label: string; active: boolean; onClick?: () => void }) {
-  const style = `rounded-full px-3 py-1 text-sm transition ${active ? 'bg-brand/25 font-medium text-ink' : 'text-ink-soft hover:bg-white/10 hover:text-ink'}`
+  const style = `rounded-full px-3 py-1 text-sm transition ${active ? 'bg-brand/25 font-medium text-ink' : 'text-ink-soft hover:bg-hover hover:text-ink'}`
   return onClick ? (
     <button type="button" onClick={onClick} aria-current={active ? 'true' : undefined} className={style}>
       {label}

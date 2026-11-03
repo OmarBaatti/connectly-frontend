@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { NavLink, Navigate, useParams } from 'react-router'
 import { useSession } from '../auth/session'
 import { AppHeader } from '../components/AppHeader'
+import { PageBar } from '../components/PageBar'
 import { OverviewTab } from './OverviewTab'
 import { ReportsTab } from './ReportsTab'
 import { SanctionsTab } from './SanctionsTab'
@@ -34,24 +35,24 @@ export function StaffPage() {
   if (!current) return <Navigate to="/moderation/reports" replace />
 
   return (
-    <div className="relative min-h-full overflow-hidden px-4 pt-4 pb-10">
-      <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-[34rem] w-[48rem] -translate-x-1/2 rounded-full bg-brand/20 blur-3xl" />
-      <div className="relative mx-auto flex max-w-5xl flex-col gap-4">
-        <AppHeader />
+    <div className="min-h-full bg-page">
+      <AppHeader />
+      <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-6">
+        <PageBar title="Moderation" />
         <div className="flex flex-col gap-4 md:flex-row">
-          <nav aria-label="Moderation sections" className="glass flex shrink-0 gap-1 overflow-x-auto rounded-2xl p-2 md:w-52 md:flex-col">
+          <nav aria-label="Moderation sections" className="flex shrink-0 gap-1 border border-line bg-surface overflow-x-auto rounded-2xl p-2 md:w-52 md:flex-col">
             {TABS.map((t) => (
               <NavLink
                 key={t.id}
                 to={`/moderation/${t.id}`}
-                className={({ isActive }) => `flex items-center justify-between gap-2 rounded-xl px-3.5 py-2 text-sm whitespace-nowrap transition ${isActive ? 'bg-brand/20 font-medium text-ink' : 'text-ink-soft hover:bg-white/10 hover:text-ink'}`}
+                className={({ isActive }) => `flex items-center justify-between gap-2 rounded-xl px-3.5 py-2 text-sm whitespace-nowrap transition ${isActive ? 'bg-brand/20 font-medium text-ink' : 'text-ink-soft hover:bg-hover hover:text-ink'}`}
               >
                 {t.label}
                 {t.id === 'reports' && open > 0 && <span className="rounded-full bg-brand px-1.5 text-[11px] font-semibold text-brand-ink">{open}</span>}
               </NavLink>
             ))}
             {role === 'ADMIN' && (
-              <NavLink to="/settings/subjects" className="rounded-xl px-3.5 py-2 text-sm whitespace-nowrap text-ink-soft transition hover:bg-white/10 hover:text-ink">
+              <NavLink to="/settings/subjects" className="rounded-xl px-3.5 py-2 text-sm whitespace-nowrap text-ink-soft transition hover:bg-hover hover:text-ink">
                 Subjects →
               </NavLink>
             )}

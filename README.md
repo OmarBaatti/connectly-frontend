@@ -37,9 +37,10 @@ src/
   auth/     session store (token and user) and the login and register calls
   components/  shared pieces (header, avatar, buttons, form field, auth card)
   chat/     the chat drawer: messages, composer, reactions, polling and merging
-  pins/     people on the map: bubbles, photos, your own pin, viewport handling
+  pins/     people on the map: grouping in the browser (supercluster), photos, your own pin
   subjects/ the subjects menu and icons (fixtures/ holds the real API response)
   staff/    the moderation console (/moderation): reports, people, mutes and bans, overview (fixtures/ holds real API responses)
+  interests/ the user's own interests (Settings > Interests)
   layout/   phone layout: when the screen is narrow, which sheet gives way to which
   account/  the download of the user's own data (fixtures/ holds a real export)
   live/     the WebSocket client: reconnection, which chat is open, what each notice refreshes

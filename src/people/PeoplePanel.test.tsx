@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -30,6 +30,9 @@ function backend(respond: (params: URLSearchParams) => Response, profile: Record
         requests.push(url.searchParams)
         return respond(url.searchParams)
       }
+      if (url.pathname === '/api/zones') return json({ globalRoomId: 1, countries: [{ code: 'FR', name: 'France', roomId: 6 }, { code: 'IT', name: 'Italy', roomId: 5 }] })
+      if (url.pathname === '/api/zones/countries/IT/regions') return json([{ code: 'IT-lazio', name: 'Lazio', roomId: 7 }])
+      if (url.pathname === '/api/categories') return json([{ id: 11, name: 'Chess', roomId: 70, emoji: '♟️' }, { id: 12, name: 'Hiking', roomId: 71, emoji: '🥾' }])
       if (url.pathname.startsWith('/api/users/') && request.method === 'GET') return json({ id: 3, username: 'marco', firstName: 'Marco', role: 'USER', registeredAt: '2026-01-05T10:00:00Z', online: false, relationship: 'NONE', ...profile })
       if (request.method === 'POST') {
         posts.push({ path: url.pathname, body: await request.json() })
@@ -95,35 +98,101 @@ describe('PeoplePanel', () => {
     expect(requests.filter((p) => p.get('q') === 'g' || p.get('q') === 'gi')).toHaveLength(0)
   })
 
-  it('filters with the chips', async () => {
-    const { requests } = backend(() => json(page([giulia])))
+  const open = () => userEvent.click(screen.getByRole('button', { name: /^Filters/ }))
+  const last = (requests: URLSearchParams[]) => requests[requests.length - 1]
+
+  it('hides the filters until asked, and counts the ones that are on', async () => {
+    backend(() => json(page([giulia])))
     renderPanel()
     await screen.findByText('1 person')
+    expect(screen.queryByRole('form', { name: 'Filters' })).not.toBeInTheDocument()
 
-    await userEvent.click(screen.getByRole('button', { name: 'Near me' }))
-    await vi.waitFor(() => expect(requests.some((p) => p.get('scope') === 'NEARBY')).toBe(true))
+    await open()
     await userEvent.click(screen.getByRole('button', { name: 'Friends' }))
-    await vi.waitFor(() => expect(requests.some((p) => p.get('scope') === 'FRIENDS')).toBe(true))
-    await userEvent.click(screen.getByRole('button', { name: 'Online' }))
-    await vi.waitFor(() => expect(requests.some((p) => p.get('scope') === 'ONLINE')).toBe(true))
-    expect(screen.getByRole('button', { name: 'Online' })).toHaveAttribute('aria-pressed', 'true')
+    await userEvent.click(screen.getByRole('button', { name: 'Online now' }))
+
+    expect(screen.getByRole('button', { name: /^Filters/ })).toHaveTextContent('2')
   })
 
-  it('needs a selected zone for the zone filter, and follows the selection', async () => {
+  it('combines friends and online with the rest in one request', async () => {
     const { requests } = backend(() => json(page([giulia])))
     renderPanel()
     await screen.findByText('1 person')
-    expect(screen.getByRole('button', { name: 'In this zone' })).toBeDisabled()
 
-    useZoneStore.setState({ selection: { level: 'country', country: { code: 'IT', name: 'Italy', roomId: 1 } } })
-    await userEvent.click(await screen.findByRole('button', { name: 'In Italy' }))
-    await vi.waitFor(() => expect(requests.some((p) => p.get('scope') === 'ZONE' && p.get('countryCode') === 'IT' && !p.get('regionCode'))).toBe(true))
+    await open()
+    await userEvent.click(screen.getByRole('button', { name: 'Friends' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Online now' }))
 
-    useZoneStore.setState({
-      selection: { level: 'region', country: { code: 'IT', name: 'Italy', roomId: 1 }, region: { code: 'IT-lazio', name: 'Lazio', roomId: 2 } },
+    await vi.waitFor(() => {
+      const p = last(requests)
+      expect(p.get('friendsOnly')).toBe('true')
+      expect(p.get('onlineOnly')).toBe('true')
     })
-    await screen.findByRole('button', { name: 'In Lazio' })
-    await vi.waitFor(() => expect(requests.some((p) => p.get('regionCode') === 'IT-lazio')).toBe(true))
+    expect(screen.getByRole('button', { name: 'Online now' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('filters by country, then by one of its regions, and drops the region when the country changes', async () => {
+    const { requests } = backend(() => json(page([giulia])))
+    renderPanel()
+    await screen.findByText('1 person')
+    await open()
+
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Country' }), 'Italy')
+    await vi.waitFor(() => expect(last(requests).get('countryCode')).toBe('IT'))
+    await userEvent.selectOptions(await screen.findByRole('combobox', { name: 'Region' }), 'Lazio')
+    await vi.waitFor(() => expect(last(requests).get('regionCode')).toBe('IT-lazio'))
+
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Country' }), 'Any country')
+    // Back to the unfiltered list, which is already known, so it is shown without asking again.
+    expect(screen.getByRole('combobox', { name: 'Country' })).toHaveValue('')
+    expect(screen.queryByRole('combobox', { name: 'Region' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /^Filters/ })).not.toHaveTextContent('1')
+  })
+
+  it('filters by a distance in kilometres', async () => {
+    const { requests } = backend(() => json(page([giulia])))
+    renderPanel()
+    await screen.findByText('1 person')
+    await open()
+    const slider = screen.getByRole('slider', { name: 'Distance' })
+    expect(screen.getByText(/Any distance/)).toBeInTheDocument()
+
+    fireEvent.change(slider, { target: { value: '4' } })
+
+    await vi.waitFor(() => expect(last(requests).get('maxDistanceKm')).toBe('100'))
+    expect(screen.getByText(/Within 100 km/)).toBeInTheDocument()
+    fireEvent.change(slider, { target: { value: '0' } })
+    expect(screen.getByText(/Any distance/)).toBeInTheDocument()
+  })
+
+  it('filters by interests, any of the chosen ones', async () => {
+    const { requests } = backend(() => json(page([giulia])))
+    renderPanel()
+    await screen.findByText('1 person')
+    await open()
+
+    await userEvent.click(await screen.findByRole('button', { name: /Chess/ }))
+    await userEvent.click(screen.getByRole('button', { name: /Hiking/ }))
+
+    await vi.waitFor(() => expect(last(requests).getAll('interests').sort()).toEqual(['11', '12']))
+    await userEvent.click(screen.getByRole('button', { name: /Chess/ }))
+    await vi.waitFor(() => expect(last(requests).getAll('interests')).toEqual(['12']))
+  })
+
+  it('clears every filter but keeps the name that was typed', async () => {
+    const { requests } = backend(() => json(page([giulia])))
+    renderPanel()
+    await screen.findByText('1 person')
+    await userEvent.type(screen.getByRole('searchbox', { name: 'Search people' }), 'giu')
+    await open()
+    await userEvent.click(screen.getByRole('button', { name: 'Friends' }))
+    await vi.waitFor(() => expect(last(requests).get('friendsOnly')).toBe('true'))
+
+    await userEvent.click(screen.getByRole('button', { name: 'Clear filters' }))
+
+    await vi.waitFor(() => expect(last(requests).get('friendsOnly')).toBeNull())
+    expect(last(requests).get('q')).toBe('giu')
+    expect(screen.queryByRole('button', { name: 'Clear filters' })).not.toBeInTheDocument()
   })
 
   it('says why a list is empty', async () => {
@@ -131,16 +200,18 @@ describe('PeoplePanel', () => {
     renderPanel()
     expect(await screen.findByText('No one to show.')).toBeInTheDocument()
 
+    await open()
     await userEvent.click(screen.getByRole('button', { name: 'Friends' }))
-    expect(await screen.findByText('You have no friends here yet.')).toBeInTheDocument()
+    expect(await screen.findByText('No one matches these filters. Try relaxing one.')).toBeInTheDocument()
   })
 
-  it('explains that "near me" needs a location and links to the setting', async () => {
-    backend((params) => (params.get('scope') === 'NEARBY' ? json({ message: 'Set your location before searching for people nearby' }, 400) : json(page([giulia]))))
+  it('explains that a distance needs a location and links to the setting', async () => {
+    backend((params) => (params.get('maxDistanceKm') ? json({ message: 'Set your location before searching for people nearby' }, 400) : json(page([giulia]))))
     renderPanel()
     await screen.findByText('1 person')
+    await open()
 
-    await userEvent.click(screen.getByRole('button', { name: 'Near me' }))
+    fireEvent.change(screen.getByRole('slider', { name: 'Distance' }), { target: { value: '2' } })
 
     const alert = await screen.findByRole('alert')
     expect(alert).toHaveTextContent('Set your location before searching')
