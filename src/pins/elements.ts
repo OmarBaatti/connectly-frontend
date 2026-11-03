@@ -24,29 +24,39 @@ function avatar(name: string, image: string | undefined, size: number): HTMLElem
   return holder
 }
 
+/**
+ * What a pin is made of. MapLibre positions the element it is given by rewriting its `transform` on every move, so
+ * that element must carry no transition or scale of its own: a transition makes the pin glide behind the map, and a
+ * hover scale moves it off the cursor. The anchor is therefore a bare box, and the button inside it takes the hover.
+ */
+function pin(kind: string, button: HTMLButtonElement): HTMLElement {
+  const anchor = document.createElement('div')
+  anchor.dataset.pin = kind
+  button.type = 'button'
+  button.classList.add('cursor-pointer', 'transition-transform', 'hover:scale-110', 'focus-visible:scale-110')
+  anchor.append(button)
+  return anchor
+}
+
 /** A single person: their photo (or initial) in a ring. */
 export function personElement(user: NonNullable<MapPin['user']>): HTMLElement {
-  const element = document.createElement('button')
-  element.type = 'button'
-  element.dataset.pin = 'person'
-  element.setAttribute('aria-label', `${user.username} on the map`)
-  element.className = 'cursor-pointer rounded-full border-2 border-brand bg-glass-strong p-0.5 shadow-glass transition-transform hover:scale-110'
-  element.append(avatar(user.username, user.profileImageUrl, 30))
-  return element
+  const button = document.createElement('button')
+  button.setAttribute('aria-label', `${user.username} on the map`)
+  button.classList.add('block', 'rounded-full', 'border-2', 'border-brand', 'bg-glass-strong', 'p-0.5', 'shadow-glass')
+  button.append(avatar(user.username, user.profileImageUrl, 30))
+  return pin('person', button)
 }
 
 /** Several people close together: a bubble with how many, bigger the more there are. */
 export function clusterElement(count: number): HTMLElement {
   const size = Math.round(Math.min(72, 38 + Math.log2(count) * 7))
-  const element = document.createElement('button')
-  element.type = 'button'
-  element.dataset.pin = 'cluster'
-  element.setAttribute('aria-label', `${count} people, zoom in`)
-  element.className = 'glass grid cursor-pointer place-items-center rounded-full font-semibold text-ink transition-transform hover:scale-110'
-  element.style.width = element.style.height = `${size}px`
-  element.style.background = 'color-mix(in oklab, var(--accent) 58%, transparent)'
-  element.textContent = count > 999 ? `${Math.round(count / 100) / 10}k` : String(count)
-  return element
+  const button = document.createElement('button')
+  button.setAttribute('aria-label', `${count} people, zoom in`)
+  button.classList.add('glass', 'grid', 'place-items-center', 'rounded-full', 'font-semibold', 'text-ink')
+  button.style.width = button.style.height = `${size}px`
+  button.style.background = 'color-mix(in oklab, var(--accent) 58%, transparent)'
+  button.textContent = count > 999 ? `${Math.round(count / 100) / 10}k` : String(count)
+  return pin('cluster', button)
 }
 
 /** Your own place: highlighted and labelled, so you can tell it from everyone else. */
