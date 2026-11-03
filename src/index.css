@@ -83,6 +83,29 @@ body {
   -webkit-backdrop-filter: blur(24px) saturate(150%);
 }
 
+/* MapLibre's own controls get the same frosted look as our panels. */
+.maplibregl-ctrl-group,
+.maplibregl-ctrl-attrib.maplibregl-compact {
+  background: var(--glass) !important;
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--shadow) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid var(--glass-edge) !important;
+}
+
+:root[data-theme='dark'] .maplibregl-ctrl-icon {
+  filter: invert(1) brightness(1.2);
+}
+
+.maplibregl-ctrl-attrib a,
+.maplibregl-ctrl-attrib-button {
+  color: var(--ink-soft) !important;
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;

@@ -58,6 +58,39 @@ describe('themedStyle', () => {
     expect(JSON.stringify(label.layout['text-field'])).toContain('name:en')
   })
 
+  it('replaces the stock borders with its own country and region borders in both themes', () => {
+    const stock = {
+      ...base,
+      layers: [
+        ...(base.layers as unknown as object[]),
+        { id: 'boundary_3', type: 'line', source: 'openmaptiles', 'source-layer': 'boundary', minzoom: 8 },
+      ],
+    } as unknown as StyleSpecification
+
+    for (const theme of ['dark', 'light'] as const) {
+      const ids = themedStyle(stock, theme).layers.map((l) => l.id)
+      expect(ids).not.toContain('boundary_3')
+      expect(ids).toContain('region-borders')
+      expect(ids).toContain('country-borders')
+    }
+  })
+
+  it('keeps roads and their names for close zoom levels only', () => {
+    const withRoads = {
+      ...base,
+      layers: [
+        { id: 'motorway', type: 'line', source: 'openmaptiles', 'source-layer': 'transportation', minzoom: 6, paint: {} },
+        { id: 'path', type: 'line', source: 'openmaptiles', 'source-layer': 'transportation', paint: {} },
+        { id: 'rail', type: 'line', source: 'openmaptiles', 'source-layer': 'transportation', minzoom: 13, paint: {} },
+      ],
+    } as unknown as StyleSpecification
+    const minzoom = (id: string) => themedStyle(withRoads, 'dark').layers.find((l) => l.id === id)?.minzoom
+
+    expect(minzoom('motorway')).toBe(10)
+    expect(minzoom('path')).toBe(10)
+    expect(minzoom('rail')).toBe(13)
+  })
+
   it('does not change the style it is given', () => {
     themedStyle(base, 'dark')
     expect(base.layers).toHaveLength(3)

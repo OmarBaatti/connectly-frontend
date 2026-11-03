@@ -1,4 +1,4 @@
-import type { StyleSpecification } from 'maplibre-gl'
+import type { LayerSpecification, StyleSpecification } from 'maplibre-gl'
 import type { Theme } from '../theme/theme'
 
 type Rgb = [number, number, number]
@@ -50,29 +50,79 @@ function mapColors(value: unknown, change: (color: string) => string): unknown {
 
 const ENGLISH_NAME = ['coalesce', ['get', 'name:en'], ['get', 'name:latin'], ['get', 'name']]
 
-const PALETTE: Record<Theme, { background: string; water: string; building: string }> = {
-  dark: { background: '#071326', water: '#0d2a52', building: '#2f6aa8' },
-  light: { background: '#eaf4ff', water: '#b4d4f2', building: '#b9d3ee' },
+/** Roads and their labels only appear from this zoom; zoomed out the map should show countries and regions. */
+const ROADS_FROM_ZOOM = 10
+
+const PALETTE: Record<
+  Theme,
+  { background: string; water: string; building: string; country: string; region: string }
+> = {
+  dark: { background: '#071326', water: '#0d2a52', building: '#2f6aa8', country: 'rgba(150,205,255,0.7)', region: 'rgba(110,165,225,0.42)' },
+  light: { background: '#eaf4ff', water: '#b4d4f2', building: '#b9d3ee', country: 'rgba(30,100,175,0.7)', region: 'rgba(40,115,195,0.6)' },
 }
 
-/** Our look on top of an OpenFreeMap style: blue palette, plus 3D buildings once zoomed in. */
+const sourceLayerOf = (layer: LayerSpecification): string | undefined =>
+  'source-layer' in layer ? (layer['source-layer'] as string | undefined) : undefined
+
+/**
+ * Our own country and region borders, the same in both themes. The stock styles draw regions only when
+ * zoomed far in (or not at all), and their lines differ from theme to theme.
+ */
+function borderLayers(theme: Theme): LayerSpecification[] {
+  const colors = PALETTE[theme]
+  const common = { source: 'openmaptiles', 'source-layer': 'boundary', layout: { 'line-join': 'round', 'line-cap': 'round' } }
+  const width = (low: number, high: number) => ['interpolate', ['linear'], ['zoom'], 2, low, 10, high] as unknown as number
+  return [
+    {
+      ...common,
+      id: 'region-borders',
+      type: 'line',
+      minzoom: 3.5,
+      filter: ['all', ['==', ['get', 'admin_level'], 4], ['!=', ['get', 'maritime'], 1]],
+      paint: { 'line-color': colors.region, 'line-width': width(0.5, 1.4) },
+    },
+    {
+      ...common,
+      id: 'country-borders',
+      type: 'line',
+      // Disputed and claimed borders are separate overlapping lines; drawing them too would stack and glare.
+      filter: ['all', ['==', ['get', 'admin_level'], 2], ['!=', ['get', 'maritime'], 1], ['!=', ['get', 'disputed'], 1], ['!', ['has', 'claimed_by']]],
+      paint: { 'line-color': colors.country, 'line-width': width(0.7, 2) },
+    },
+  ] as LayerSpecification[]
+}
+
+/** Our look on top of an OpenFreeMap style: blue palette, calm borders, fewer roads, 3D buildings. */
 export function themedStyle(style: StyleSpecification, theme: Theme): StyleSpecification {
   const colors = PALETTE[theme]
-  const layers = style.layers.map((layer) => {
-    if (!('paint' in layer) || !layer.paint) return layer
-    const layout: Record<string, unknown> | undefined = 'layout' in layer && layer.layout ? { ...layer.layout } : undefined
-    // English-only app: show the English name when the map has one, instead of several scripts stacked.
-    if (layout && 'text-field' in layout) layout['text-field'] = ENGLISH_NAME
-    const paint: Record<string, unknown> = { ...layer.paint }
-    for (const key of Object.keys(paint)) {
-      if (key.endsWith('-color') && theme === 'dark') paint[key] = mapColors(paint[key], toBlue)
-    }
-    if (layer.id === 'background') paint['background-color'] = colors.background
-    if (layer.id === 'water') paint['fill-color'] = colors.water
-    return { ...layer, ...(layout ? { layout } : {}), paint } as typeof layer
-  })
 
-  const firstLabel = layers.find((layer) => layer.type === 'symbol')
+  const layers: LayerSpecification[] = style.layers
+    .filter((layer) => sourceLayerOf(layer) !== 'boundary')
+    .map((layer) => {
+      let result: LayerSpecification = layer
+
+      const source = sourceLayerOf(layer)
+      if (source === 'transportation' || source === 'transportation_name') {
+        result = { ...result, minzoom: Math.max(layer.minzoom ?? 0, ROADS_FROM_ZOOM) } as LayerSpecification
+      }
+
+      const layout: Record<string, unknown> | undefined = 'layout' in result && result.layout ? { ...result.layout } : undefined
+      // English-only app: show the English name when the map has one, instead of several scripts stacked.
+      if (layout && 'text-field' in layout) {
+        layout['text-field'] = ENGLISH_NAME
+        result = { ...result, layout } as LayerSpecification
+      }
+
+      if (!('paint' in result) || !result.paint) return result
+      const paint: Record<string, unknown> = { ...result.paint }
+      for (const key of Object.keys(paint)) {
+        if (key.endsWith('-color') && theme === 'dark') paint[key] = mapColors(paint[key], toBlue)
+      }
+      if (layer.id === 'background') paint['background-color'] = colors.background
+      if (layer.id === 'water') paint['fill-color'] = colors.water
+      return { ...result, paint } as LayerSpecification
+    })
+
   const buildings = {
     id: 'buildings-3d',
     type: 'fill-extrusion' as const,
@@ -85,8 +135,11 @@ export function themedStyle(style: StyleSpecification, theme: Theme): StyleSpeci
       'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0] as unknown as number,
       'fill-extrusion-opacity': 0.85,
     },
-  }
-  const index = firstLabel ? layers.findIndex((layer) => layer.id === firstLabel.id) : layers.length
-  layers.splice(index, 0, buildings)
+  } as LayerSpecification
+
+  // Borders and buildings go below the first label so names stay readable on top of them.
+  const firstLabel = layers.findIndex((layer) => layer.type === 'symbol')
+  const at = firstLabel === -1 ? layers.length : firstLabel
+  layers.splice(at, 0, ...borderLayers(theme), buildings)
   return { ...style, layers }
 }
