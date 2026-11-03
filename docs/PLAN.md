@@ -35,7 +35,10 @@ Each phase ends with the app working, tests passing and a commit. The backend is
 **Done:** F0 (project, theme, login and register, map), F1 (refresh-token sessions, settings with profile, photo,
 password, appearance, account and credits) and F2 (country and region zones with hover, click rules and breadcrumb) F4 (people on the map, location settings and a first-run dialog), F5 (the people panel with search and
 filters, profile cards, online status and the two visibility switches) and F6 (the subjects menu: a round button
-at the top right that opens a column of icon circles; admins manage subjects and their icons in Settings) and F3 (the
+at the top right that opens a column of icon circles; admins manage subjects and their icons in Settings), F7 (a bell in the
+top bar with a count of unread messages and waiting friend requests, opening an inbox panel with conversations,
+friends and requests; a Message button on profile cards; private chats reuse the chat components and mark themselves
+read when opened; the bell and lists are polled every 8 to 30 seconds until F10) and F3 (the
 chat drawer: messages, load older, post, edit, delete, reactions, report, and a Global chat button). F3 needed no
 backend change: instead of an `after` parameter the newest page is fetched every 4 seconds and merged, which also
 brings in edits, deletions and reactions that `after` would miss. WebSocket replaces the polling in F10. The map was also calmed: roads only from zoom 10, our own country and

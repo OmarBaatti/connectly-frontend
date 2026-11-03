@@ -2,6 +2,9 @@ import { Link } from 'react-router'
 import { useSession } from '../auth/session'
 import { useTheme } from '../theme/theme'
 import { usePeopleUi } from '../people/peopleUi'
+import { useSocialUi } from '../social/socialUi'
+import { badgeCount, badgeText } from '../social/types'
+import { useNotifications } from '../social/useSocial'
 import { useZoneStore } from '../zones/zoneStore'
 import { Avatar } from './Avatar'
 
@@ -28,6 +31,11 @@ export function AppHeader({ onMap = false }: { onMap?: boolean }) {
   const peopleOpen = usePeopleUi((s) => s.open)
   const togglePeople = usePeopleUi((s) => s.toggle)
   const { theme, toggle } = useTheme()
+  const inboxOpen = useSocialUi((s) => s.open)
+  const toggleInbox = useSocialUi((s) => s.toggle)
+  const openTab = useSocialUi((s) => s.openTab)
+  const summary = useNotifications({ enabled: onMap }).data
+  const waiting = summary ? badgeCount(summary) : 0
   const dark = theme === 'dark'
 
   return (
@@ -63,6 +71,24 @@ export function AppHeader({ onMap = false }: { onMap?: boolean }) {
               <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
             </svg>
             <span className="hidden sm:inline">Global chat</span>
+          </button>
+        )}
+        {onMap && (
+          <button
+            type="button"
+            aria-pressed={inboxOpen}
+            aria-label={waiting > 0 ? `Inbox, ${waiting} waiting` : 'Inbox'}
+            onClick={() => (inboxOpen ? toggleInbox() : openTab(summary && summary.unreadMessages === 0 && summary.incomingFriendRequests > 0 ? 'requests' : 'messages'))}
+            className={`relative grid size-9 place-items-center rounded-full transition ${inboxOpen ? 'bg-brand/25 text-ink' : 'text-ink-soft hover:bg-white/10 hover:text-ink'}`}
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M6 9a6 6 0 1112 0c0 5 2 6.5 2 6.5H4S6 14 6 9zM10 19a2 2 0 004 0" />
+            </svg>
+            {waiting > 0 && (
+              <span aria-hidden className="absolute -top-0.5 -right-0.5 grid min-w-4.5 place-items-center rounded-full bg-brand px-1 text-[10px] leading-4.5 font-bold text-brand-ink">
+                {badgeText(waiting)}
+              </span>
+            )}
           </button>
         )}
         <button

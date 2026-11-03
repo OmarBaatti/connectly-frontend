@@ -3,12 +3,14 @@ import { Button, FormMessage } from '../components/Button'
 import { useMapStore } from '../map/mapStore'
 import { PersonAvatar } from './PersonAvatar'
 import { placeOf } from './types'
+import { useStartConversation } from '../social/useSocial'
 import { useProfile, useSendFriendRequest } from './usePeople'
 
 /** A person's card inside the panel: who they are, where, whether they are online, and how you are connected. */
 export function ProfileView({ id, onBack }: { id: number; onBack: () => void }) {
   const profile = useProfile(id)
   const send = useSendFriendRequest()
+  const message = useStartConversation()
   const map = useMapStore((s) => s.map)
   const person = profile.data
 
@@ -65,7 +67,10 @@ export function ProfileView({ id, onBack }: { id: number; onBack: () => void }) 
             {person.relationship === 'REQUEST_SENT' && <p className="text-sm text-ink-soft">Friend request sent. Waiting for an answer.</p>}
             {person.relationship === 'REQUEST_RECEIVED' && <p className="text-sm text-brand">{person.username} wants to be your friend.</p>}
             {person.relationship === 'FRIENDS' && <p className="text-sm text-brand">You are friends.</p>}
-            <FormMessage error={send.isError ? describeError(send.error) : null} />
+            <Button variant={person.relationship === 'NONE' ? 'ghost' : 'primary'} disabled={message.isPending} onClick={() => message.mutate(id)}>
+              {message.isPending ? 'Opening…' : 'Message'}
+            </Button>
+            <FormMessage error={send.isError ? describeError(send.error) : message.isError ? describeError(message.error) : null} />
             {hasPin && map && (
               <Button
                 variant="ghost"

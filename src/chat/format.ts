@@ -22,3 +22,14 @@ export function dayLabel(iso: string, now: Date = new Date()): string {
 export function localizeTimes(text: string): string {
   return text.replace(/\d{4}-\d\d-\d\dT[\d:.]+Z/g, (iso) => formatFull(iso))
 }
+
+const shortDate = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short' })
+
+/** For a list row: the time when it was today, otherwise the date ("14:05", "Yesterday", "Nov 3"). */
+export function whenShort(iso: string, now: Date = new Date()): string {
+  if (!iso) return ''
+  const days = Math.round((startOfDay(now) - dayKey(iso)) / 86_400_000)
+  if (days <= 0) return formatTime(iso)
+  if (days === 1) return 'Yesterday'
+  return shortDate.format(new Date(iso))
+}

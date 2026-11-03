@@ -260,6 +260,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/conversations/{conversationId}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["markRead"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/conversations/{conversationId}/messages": {
         parameters: {
             query?: never;
@@ -668,6 +684,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["people"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/notifications/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["summary"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1100,6 +1132,8 @@ export interface components {
             lastMessage?: components["schemas"]["LastMessage"];
             /** Format: date-time */
             lastActivityAt?: string;
+            /** Format: int64 */
+            unreadCount?: number;
         };
         LastMessage: {
             content?: string;
@@ -1358,6 +1392,16 @@ export interface components {
             online?: boolean;
             /** @enum {string} */
             relationship?: "NONE" | "FRIENDS" | "REQUEST_SENT" | "REQUEST_RECEIVED";
+        };
+        NotificationSummary: {
+            /** Format: int64 */
+            unreadMessages?: number;
+            /** Format: int64 */
+            unreadConversations?: number;
+            /** Format: int64 */
+            incomingFriendRequests?: number;
+            /** Format: date-time */
+            mutedUntil?: string;
         };
         ModUserView: {
             /** Format: int64 */
@@ -2223,6 +2267,26 @@ export interface operations {
             };
         };
     };
+    markRead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversationId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     list_1: {
         parameters: {
             query?: {
@@ -2949,6 +3013,26 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["PageResponsePersonResponse"];
+                };
+            };
+        };
+    };
+    summary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["NotificationSummary"];
                 };
             };
         };

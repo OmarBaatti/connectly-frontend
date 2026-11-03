@@ -1,0 +1,23 @@
+{
+  "content": [
+    {
+      "id": 438,
+      "with": {
+        "id": 9723,
+        "username": "benmw0opi72",
+        "profileImageUrl": null
+      },
+      "lastMessage": {
+        "content": "Are you there?",
+        "createdAt": "2026-11-03T12:49:06.027007Z",
+        "fromMe": false
+      },
+      "lastActivityAt": "2026-11-03T12:49:06.027007Z",
+      "unreadCount": 2
+    }
+  ],
+  "page": 0,
+  "size": 50,
+  "totalElements": 1,
+  "totalPages": 1
+}

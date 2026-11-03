@@ -26,7 +26,7 @@ export interface ChatMessage {
 export const MAX_MESSAGE_LENGTH = 2000
 export const MAX_REPORT_LENGTH = 500
 
-export function toReactions(raw: components['schemas']['ReactionCount'][] | undefined): Reaction[] {
+export function toReactions(raw: { emoji?: string | null; count?: number | null; reactedByMe?: boolean | null }[] | null | undefined): Reaction[] {
   return (raw ?? []).map((r) => ({ emoji: r.emoji ?? '', count: r.count ?? 0, reactedByMe: r.reactedByMe ?? false }))
 }
 

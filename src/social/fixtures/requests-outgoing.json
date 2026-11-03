@@ -1,0 +1,19 @@
+{
+  "content": [
+    {
+      "id": 371,
+      "user": {
+        "id": 9723,
+        "username": "benmw0opi72",
+        "profileImageUrl": null
+      },
+      "status": "PENDING",
+      "direction": "OUTGOING",
+      "createdAt": "2026-11-03T12:49:05.928398Z"
+    }
+  ],
+  "page": 0,
+  "size": 50,
+  "totalElements": 1,
+  "totalPages": 1
+}

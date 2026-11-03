@@ -7,6 +7,7 @@ import { OnboardingDialog } from '../location/OnboardingDialog'
 import { MapView } from '../map/MapView'
 import { useMapStore } from '../map/mapStore'
 import { PeoplePanel } from '../people/PeoplePanel'
+import { InboxPanel } from '../social/InboxPanel'
 import { SubjectsMenu } from '../subjects/SubjectsMenu'
 import { PinLayer } from '../pins/PinLayer'
 import { useTheme } from '../theme/theme'
@@ -41,6 +42,7 @@ export function MapPage() {
       <LocationPicker map={map} />
       <SubjectsMenu />
       <PeoplePanel />
+      <InboxPanel />
       <ChatDrawer />
       <ZoneHover />
       <OnboardingDialog />

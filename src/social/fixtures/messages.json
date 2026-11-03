@@ -1,0 +1,32 @@
+{
+  "content": [
+    {
+      "id": 4054,
+      "conversationId": 438,
+      "content": "Are you there?",
+      "createdAt": "2026-11-03T12:49:06.027007Z",
+      "editedAt": null,
+      "sender": {
+        "id": 9723,
+        "username": "benmw0opi72",
+        "profileImageUrl": null
+      },
+      "reactions": []
+    },
+    {
+      "id": 4053,
+      "conversationId": 438,
+      "content": "Hello Ann",
+      "createdAt": "2026-11-03T12:49:06.019009Z",
+      "editedAt": null,
+      "sender": {
+        "id": 9723,
+        "username": "benmw0opi72",
+        "profileImageUrl": null
+      },
+      "reactions": []
+    }
+  ],
+  "hasMore": false,
+  "nextBefore": null
+}

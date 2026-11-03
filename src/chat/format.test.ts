@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dayKey, dayLabel, localizeTimes } from './format'
+import { dayKey, dayLabel, localizeTimes, whenShort } from './format'
 
 const at = (y: number, m: number, d: number, h = 12) => new Date(y, m - 1, d, h).toISOString()
 
@@ -32,5 +32,21 @@ describe('localizeTimes', () => {
 
   it('leaves other text alone', () => {
     expect(localizeTimes('Too many requests')).toBe('Too many requests')
+  })
+})
+
+describe('whenShort', () => {
+  const now = new Date(2026, 10, 3, 15, 0)
+  it('shows the time for today', () => {
+    expect(whenShort(new Date(2026, 10, 3, 9, 5).toISOString(), now)).toMatch(/09:05|9:05/)
+  })
+  it('says Yesterday for the day before', () => {
+    expect(whenShort(new Date(2026, 10, 2, 23, 59).toISOString(), now)).toBe('Yesterday')
+  })
+  it('shows the date for older days', () => {
+    expect(whenShort(new Date(2026, 9, 20, 12, 0).toISOString(), now)).toBe('Oct 20')
+  })
+  it('shows nothing for a missing date', () => {
+    expect(whenShort('', now)).toBe('')
   })
 })
