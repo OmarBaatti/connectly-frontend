@@ -2,7 +2,10 @@ import type { Map as MapLibreMap } from 'maplibre-gl'
 import { useState } from 'react'
 import { ChatDrawer } from '../chat/ChatDrawer'
 import { AppHeader } from '../components/AppHeader'
+import { LocationPicker } from '../location/LocationPicker'
+import { OnboardingDialog } from '../location/OnboardingDialog'
 import { MapView } from '../map/MapView'
+import { PinLayer } from '../pins/PinLayer'
 import { useTheme } from '../theme/theme'
 import { ZoneBreadcrumb } from '../zones/ZoneBreadcrumb'
 import { ZoneHover } from '../zones/ZoneHover'
@@ -24,14 +27,17 @@ export function MapPage() {
         }}
       />
       <ZoneLayers map={map} />
+      <PinLayer map={map} />
       <div className="pointer-events-none absolute top-4 right-4 left-4 z-10 flex flex-col gap-2">
         <div className="pointer-events-auto">
           <AppHeader showGlobalChat />
         </div>
         <ZoneBreadcrumb />
       </div>
+      <LocationPicker map={map} />
       <ChatDrawer />
       <ZoneHover />
+      <OnboardingDialog />
     </div>
   )
 }

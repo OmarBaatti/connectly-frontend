@@ -33,7 +33,7 @@ The backend is the one handed in for the exam; this client is the base of the pr
 Each phase ends with the app working, tests passing and a commit. The backend is extended only when a screen needs it.
 
 **Done:** F0 (project, theme, login and register, map), F1 (refresh-token sessions, settings with profile, photo,
-password, appearance, account and credits) and F2 (country and region zones with hover, click rules and breadcrumb) and F3 (the
+password, appearance, account and credits) and F2 (country and region zones with hover, click rules and breadcrumb) F4 (people on the map, location settings and a first-run dialog) and F3 (the
 chat drawer: messages, load older, post, edit, delete, reactions, report, and a Global chat button). F3 needed no
 backend change: instead of an `after` parameter the newest page is fetched every 4 seconds and merged, which also
 brings in edits, deletions and reactions that `after` would miss. WebSocket replaces the polling in F10. The map was also calmed: roads only from zoom 10, our own country and

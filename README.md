@@ -37,6 +37,8 @@ src/
   auth/     session store (token and user) and the login and register calls
   components/  shared pieces (header, avatar, buttons, form field, auth card)
   chat/     the chat drawer: messages, composer, reactions, polling and merging
+  pins/     people on the map: bubbles, photos, your own pin, viewport handling
+  location/ privacy modes, choosing a place, the first-run dialog
   map/      map view and the map style (blue palette, borders, 3D buildings)
   zones/    country and region zones: shapes, hover, click rules, breadcrumb
   pages/    one file per screen; settings/ holds one file per settings tab
@@ -68,6 +70,17 @@ report someone else's. The newest page is fetched every 4 seconds and merged int
 new messages, edits, deletions and reactions all arrive the same way; older messages load on request and the view
 keeps your place. A mute, a rate limit or any other refusal is shown under the box in words, with times in your own
 time zone. Live push (WebSocket) replaces the polling in a later phase.
+
+## People on the map and location
+
+The map shows who is around: a photo for one person, a counted bubble for several close together (click it to zoom
+in), and your own highlighted pin. The server groups the people for the visible area and zoom, so the browser only
+gets a few hundred pins whatever the number of users (`pins/`). Only people who chose "Show me on the map" appear, at
+a point moved 5 to 10 km from where they are; nobody's real position is ever sent.
+
+Where you are is set in Settings, Location (`location/`): choose one of three modes, then give a position from the
+browser or by clicking the map. A new user sees the same choice once in a dialog on the map and can skip it, which
+leaves them anonymous. The server allows a position to change once a day and says so when it refuses.
 
 ## Notes
 

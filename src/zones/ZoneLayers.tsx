@@ -1,6 +1,7 @@
 import type { GeoJSONSource, LayerSpecification, Map as MapLibreMap, MapMouseEvent, PointLike } from 'maplibre-gl'
 import { useEffect, useRef } from 'react'
 import type { BBox } from './geo'
+import { usePickStore } from '../location/pickStore'
 import { loadCountries, loadRegions } from './polygons'
 import { nextSelection, type Hit, type Selection, type Zone } from './selection'
 import { useRegionRooms, useZoneData } from './useZoneData'
@@ -95,7 +96,12 @@ export function ZoneLayers({ map }: { map: MapLibreMap | null }) {
       store().setHover(name)
     }
 
+    /** While a place is being picked, or on a person's pin, the map belongs to that, not to the zones. */
+    const busy = (event: MapMouseEvent) =>
+      usePickStore.getState().mode !== null || Boolean((event.originalEvent?.target as HTMLElement | null)?.closest?.('[data-pin]'))
+
     const onMove = (event: MapMouseEvent) => {
+      if (usePickStore.getState().mode !== null) return setHover(null, null)
       const { hit, regionId, countryId } = hitAt(event.point)
       const target = hit.region && regionId ? { source: REGIONS, id: regionId } : hit.country && countryId ? { source: COUNTRIES, id: countryId } : null
       setHover(target, hit.region?.name ?? hit.country?.name ?? null)
@@ -103,6 +109,7 @@ export function ZoneLayers({ map }: { map: MapLibreMap | null }) {
     }
     const onLeave = () => setHover(null, null)
     const onClick = (event: MapMouseEvent) => {
+      if (busy(event)) return
       const next = nextSelection(store().selection, hitAt(event.point).hit)
       if (next) store().select(next)
     }

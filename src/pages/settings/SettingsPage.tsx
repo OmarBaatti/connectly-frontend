@@ -3,11 +3,13 @@ import { AppHeader } from '../../components/AppHeader'
 import { AboutTab } from './AboutTab'
 import { AccountTab } from './AccountTab'
 import { AppearanceTab } from './AppearanceTab'
+import { LocationTab } from './LocationTab'
 import { ProfileTab } from './ProfileTab'
 import { SecurityTab } from './SecurityTab'
 
 const TABS = [
   { id: 'profile', label: 'Profile', title: 'Your profile', element: <ProfileTab /> },
+  { id: 'location', label: 'Location', title: 'Location and privacy', element: <LocationTab /> },
   { id: 'security', label: 'Security', title: 'Password and sessions', element: <SecurityTab /> },
   { id: 'appearance', label: 'Appearance', title: 'How Connectly looks', element: <AppearanceTab /> },
   { id: 'account', label: 'Account', title: 'Your account', element: <AccountTab /> },
