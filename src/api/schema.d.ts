@@ -414,7 +414,7 @@ export interface paths {
         get: operations["me"];
         put?: never;
         post?: never;
-        delete?: never;
+        delete: operations["delete"];
         options?: never;
         head?: never;
         patch: operations["updateProfile"];
@@ -430,7 +430,7 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["delete"];
+        delete: operations["delete_1"];
         options?: never;
         head?: never;
         patch: operations["edit"];
@@ -446,7 +446,7 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["delete_1"];
+        delete: operations["delete_2"];
         options?: never;
         head?: never;
         patch: operations["edit_1"];
@@ -524,6 +524,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["nearby"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/users/me/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["export"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1251,6 +1267,84 @@ export interface components {
             /** Format: int32 */
             totalPages?: number;
         };
+        AccountExport: {
+            /** Format: date-time */
+            exportedAt?: string;
+            profile?: components["schemas"]["Profile"];
+            location?: components["schemas"]["Location"];
+            friends?: components["schemas"]["Friend"][];
+            roomMessages?: components["schemas"]["RoomMessage"][];
+            directMessages?: components["schemas"]["DirectMessage"][];
+            reactionsGiven?: components["schemas"]["Reaction"][];
+        };
+        DirectMessage: {
+            /** Format: int64 */
+            id?: number;
+            with?: string;
+            content?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            editedAt?: string;
+            deleted?: boolean;
+        };
+        Friend: {
+            username?: string;
+            status?: string;
+            direction?: string;
+            /** Format: date-time */
+            since?: string;
+        };
+        Location: {
+            /** @enum {string} */
+            mode?: "SHIFTED" | "REGION_ONLY" | "ANONYMOUS";
+            countryCode?: string;
+            countryName?: string;
+            regionName?: string;
+            /** Format: double */
+            realLatitude?: number;
+            /** Format: double */
+            realLongitude?: number;
+            /** Format: double */
+            publicLatitude?: number;
+            /** Format: double */
+            publicLongitude?: number;
+            /** Format: date-time */
+            updatedAt?: string;
+        };
+        Profile: {
+            /** Format: int64 */
+            id?: number;
+            email?: string;
+            username?: string;
+            firstName?: string;
+            lastName?: string;
+            /** @enum {string} */
+            role?: "USER" | "MODERATOR" | "ADMIN";
+            /** Format: date-time */
+            registeredAt?: string;
+            profileImageUrl?: string;
+            listed?: boolean;
+            showOnline?: boolean;
+        };
+        Reaction: {
+            /** Format: int64 */
+            messageId?: number;
+            emoji?: string;
+            /** Format: date-time */
+            createdAt?: string;
+        };
+        RoomMessage: {
+            /** Format: int64 */
+            id?: number;
+            room?: string;
+            content?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            editedAt?: string;
+            deleted?: boolean;
+        };
         UserActivity: {
             /** Format: int64 */
             id?: number;
@@ -1597,6 +1691,9 @@ export interface components {
             date?: string;
             /** Format: int64 */
             count?: number;
+        };
+        DeleteRequest: {
+            password: string;
         };
     };
     responses: never;
@@ -2550,6 +2647,28 @@ export interface operations {
             };
         };
     };
+    delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeleteRequest"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     updateProfile: {
         parameters: {
             query?: never;
@@ -2574,7 +2693,7 @@ export interface operations {
             };
         };
     };
-    delete: {
+    delete_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -2622,7 +2741,7 @@ export interface operations {
             };
         };
     };
-    delete_1: {
+    delete_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -2780,6 +2899,26 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["PageResponseNearbyUserResponse"];
+                };
+            };
+        };
+    };
+    export: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AccountExport"];
                 };
             };
         };

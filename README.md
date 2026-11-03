@@ -40,6 +40,8 @@ src/
   pins/     people on the map: bubbles, photos, your own pin, viewport handling
   subjects/ the subjects menu and icons (fixtures/ holds the real API response)
   staff/    the moderation console (/moderation): reports, people, mutes and bans, overview (fixtures/ holds real API responses)
+  layout/   phone layout: when the screen is narrow, which sheet gives way to which
+  account/  the download of the user's own data (fixtures/ holds a real export)
   live/     the WebSocket client: reconnection, which chat is open, what each notice refreshes
   stats/    the statistics panel: bar chart, tiles and rankings (fixtures/ holds real API responses)
   social/   the bell and inbox panel: private conversations, friends, friend requests (fixtures/ holds real API responses)

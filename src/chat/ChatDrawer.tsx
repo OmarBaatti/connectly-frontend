@@ -1,3 +1,7 @@
+import { useNarrow } from '../layout/useNarrow'
+import { usePeopleUi } from '../people/peopleUi'
+import { useSocialUi } from '../social/socialUi'
+import { useStatsUi } from '../stats/statsUi'
 import { NO_SELECTION, roomOf, type Selection } from '../zones/selection'
 import { useZoneData } from '../zones/useZoneData'
 import { useZoneStore } from '../zones/zoneStore'
@@ -25,13 +29,19 @@ export function ChatDrawer() {
   const select = useZoneStore((s) => s.select)
   const globalRoomId = useZoneData().data?.globalRoomId
   const room = roomOf(selection, globalRoomId)
-  if (room === undefined) return null
+  // On a phone the chat gives way while the people list, inbox or statistics are open.
+  const narrow = useNarrow()
+  const peopleOpen = usePeopleUi((s) => s.open)
+  const inboxOpen = useSocialUi((s) => s.open)
+  const statsOpen = useStatsUi((s) => s.open)
+  const sideOpen = peopleOpen || inboxOpen || statsOpen
+  if (room === undefined || (narrow && sideOpen)) return null
   const { title, subtitle } = describe(selection)
 
   return (
     <aside
       aria-label={`${title} chat`}
-      className="glass-strong pointer-events-auto absolute top-[5.25rem] right-[5rem] bottom-12 z-10 flex w-[min(26rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl"
+      className="glass-strong pointer-events-auto absolute top-[5.25rem] right-[5rem] bottom-12 z-10 flex w-[min(26rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl max-md:top-auto max-md:right-2 max-md:bottom-2 max-md:left-2 max-md:h-[60dvh] max-md:w-auto"
     >
       <header className="flex items-center gap-3 border-b border-edge px-4 py-3">
         {selection.level === 'subject' && <SubjectIcon subject={selection.subject} size={36} />}

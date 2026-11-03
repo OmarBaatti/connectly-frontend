@@ -1,0 +1,55 @@
+{
+  "exportedAt": "2026-11-03T16:18:04.828281400Z",
+  "profile": {
+    "id": 10493,
+    "email": "examw0w698n@example.com",
+    "username": "examw0w698n",
+    "firstName": "exa",
+    "lastName": "T",
+    "role": "USER",
+    "registeredAt": "2026-11-03T16:18:04.619032Z",
+    "profileImageUrl": null,
+    "listed": true,
+    "showOnline": true
+  },
+  "location": {
+    "mode": "ANONYMOUS",
+    "countryCode": null,
+    "countryName": null,
+    "regionName": null,
+    "realLatitude": null,
+    "realLongitude": null,
+    "publicLatitude": null,
+    "publicLongitude": null,
+    "updatedAt": "2026-11-03T16:18:04.619032Z"
+  },
+  "friends": [
+    {
+      "username": "exbmw0w698n",
+      "status": "PENDING",
+      "direction": "OUTGOING",
+      "since": "2026-11-03T16:18:04.819259Z"
+    }
+  ],
+  "roomMessages": [
+    {
+      "id": 4351,
+      "room": "Global",
+      "content": "my first message",
+      "createdAt": "2026-11-03T16:18:04.781632Z",
+      "editedAt": null,
+      "deleted": false
+    }
+  ],
+  "directMessages": [
+    {
+      "id": 4352,
+      "with": "exbmw0w698n",
+      "content": "hi b",
+      "createdAt": "2026-11-03T16:18:04.807174Z",
+      "editedAt": null,
+      "deleted": false
+    }
+  ],
+  "reactionsGiven": []
+}

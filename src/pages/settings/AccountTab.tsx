@@ -2,13 +2,14 @@ import { useNavigate } from 'react-router'
 import { logout } from '../../auth/authApi'
 import { useSession } from '../../auth/session'
 import { Button } from '../../components/Button'
+import { DataSection } from './DataSection'
 
 export function AccountTab() {
   const navigate = useNavigate()
   const user = useSession((s) => s.user)
 
   return (
-    <div className="flex max-w-md flex-col gap-6">
+    <div className="flex max-w-xl flex-col gap-6">
       <dl className="grid grid-cols-[8rem_1fr] gap-y-2 text-sm">
         <dt className="text-ink-soft">Signed in as</dt>
         <dd>{user?.email}</dd>
@@ -27,7 +28,7 @@ export function AccountTab() {
       >
         Log out
       </Button>
-      <p className="text-sm text-ink-soft">Exporting your data and deleting your account will be added here.</p>
+      <DataSection />
     </div>
   )
 }

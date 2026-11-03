@@ -2,6 +2,7 @@ import type { Map as MapLibreMap } from 'maplibre-gl'
 import { useState } from 'react'
 import { ChatDrawer } from '../chat/ChatDrawer'
 import { AppHeader } from '../components/AppHeader'
+import { SheetLayout } from '../layout/SheetLayout'
 import { LocationPicker } from '../location/LocationPicker'
 import { OnboardingDialog } from '../location/OnboardingDialog'
 import { MapView } from '../map/MapView'
@@ -46,6 +47,7 @@ export function MapPage() {
       <InboxPanel />
       <StatsPanel />
       <ChatDrawer />
+      <SheetLayout />
       <ZoneHover />
       <OnboardingDialog />
     </div>

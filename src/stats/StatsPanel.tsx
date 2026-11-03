@@ -300,7 +300,7 @@ export function StatsPanel() {
   return (
     <aside
       aria-label="Statistics"
-      className="glass-strong pointer-events-auto absolute top-[8.25rem] bottom-12 left-4 z-10 flex w-[min(22rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl"
+      className="glass-strong pointer-events-auto absolute top-[8.25rem] bottom-12 left-4 z-10 flex w-[min(22rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl max-md:top-auto max-md:right-2 max-md:bottom-2 max-md:left-2 max-md:h-[60dvh] max-md:w-auto"
     >
       <header className="flex flex-col gap-2 border-b border-edge p-3">
         <div className="flex items-center gap-2">

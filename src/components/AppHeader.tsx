@@ -46,18 +46,18 @@ export function AppHeader({ onMap = false }: { onMap?: boolean }) {
   const dark = theme === 'dark'
 
   return (
-    <header className="glass flex items-center gap-3 rounded-2xl px-4 py-2">
+    <header className="glass flex items-center gap-3 rounded-2xl px-4 py-2 max-md:gap-2 max-md:px-3">
       <Link to="/" className="flex items-center gap-2.5" aria-label="Connectly home">
         <span aria-hidden className="size-6 rounded-full bg-gradient-to-br from-brand to-accent-strong shadow-[0_0_14px_var(--accent)]" />
-        <span className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">Connectly</span>
+        <span className="text-sm font-semibold uppercase tracking-[0.2em] text-brand max-sm:hidden">Connectly</span>
       </Link>
-      <div className="ml-auto flex items-center gap-1.5">
+      <div className="ml-auto flex items-center gap-1.5 max-md:gap-0.5">
         {onMap && (
           <button
             type="button"
             aria-pressed={peopleOpen}
             onClick={togglePeople}
-            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition ${peopleOpen ? 'bg-brand/25 font-medium text-ink' : 'text-ink-soft hover:bg-white/10 hover:text-ink'}`}
+            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition max-md:px-2.5 ${peopleOpen ? 'bg-brand/25 font-medium text-ink' : 'text-ink-soft hover:bg-white/10 hover:text-ink'}`}
           >
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
               <circle cx="9" cy="8" r="3.5" />
@@ -71,7 +71,7 @@ export function AppHeader({ onMap = false }: { onMap?: boolean }) {
             type="button"
             aria-pressed={statsOpen}
             onClick={toggleStats}
-            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition ${statsOpen ? 'bg-brand/25 font-medium text-ink' : 'text-ink-soft hover:bg-white/10 hover:text-ink'}`}
+            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition max-md:px-2.5 ${statsOpen ? 'bg-brand/25 font-medium text-ink' : 'text-ink-soft hover:bg-white/10 hover:text-ink'}`}
           >
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
@@ -84,7 +84,7 @@ export function AppHeader({ onMap = false }: { onMap?: boolean }) {
             type="button"
             aria-pressed={inGlobal}
             onClick={() => select({ level: 'global' })}
-            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition ${inGlobal ? 'bg-brand/25 font-medium text-ink' : 'text-ink-soft hover:bg-white/10 hover:text-ink'}`}
+            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition max-md:px-2.5 ${inGlobal ? 'bg-brand/25 font-medium text-ink' : 'text-ink-soft hover:bg-white/10 hover:text-ink'}`}
           >
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
               <circle cx="12" cy="12" r="9" />
