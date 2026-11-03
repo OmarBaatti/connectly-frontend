@@ -1,9 +1,9 @@
 import type { Map as MapLibreMap } from 'maplibre-gl'
 import { useState } from 'react'
+import { ChatDrawer } from '../chat/ChatDrawer'
 import { AppHeader } from '../components/AppHeader'
 import { MapView } from '../map/MapView'
 import { useTheme } from '../theme/theme'
-import { ChatPlaceholder } from '../zones/ChatPlaceholder'
 import { ZoneBreadcrumb } from '../zones/ZoneBreadcrumb'
 import { ZoneHover } from '../zones/ZoneHover'
 import { ZoneLayers } from '../zones/ZoneLayers'
@@ -26,11 +26,11 @@ export function MapPage() {
       <ZoneLayers map={map} />
       <div className="pointer-events-none absolute top-4 right-4 left-4 z-10 flex flex-col gap-2">
         <div className="pointer-events-auto">
-          <AppHeader />
+          <AppHeader showGlobalChat />
         </div>
         <ZoneBreadcrumb />
       </div>
-      <ChatPlaceholder />
+      <ChatDrawer />
       <ZoneHover />
     </div>
   )

@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { useSession } from '../auth/session'
 import { useTheme } from '../theme/theme'
+import { useZoneStore } from '../zones/zoneStore'
 import { Avatar } from './Avatar'
 
 function ThemeIcon({ dark }: { dark: boolean }) {
@@ -19,8 +20,10 @@ function ThemeIcon({ dark }: { dark: boolean }) {
 }
 
 /** The bar across the top: where you are on the left, theme and account on the right. */
-export function AppHeader() {
+export function AppHeader({ showGlobalChat = false }: { showGlobalChat?: boolean }) {
   const user = useSession((s) => s.user)
+  const inGlobal = useZoneStore((s) => s.selection.level === 'global')
+  const select = useZoneStore((s) => s.select)
   const { theme, toggle } = useTheme()
   const dark = theme === 'dark'
 
@@ -31,6 +34,20 @@ export function AppHeader() {
         <span className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">Connectly</span>
       </Link>
       <div className="ml-auto flex items-center gap-1.5">
+        {showGlobalChat && (
+          <button
+            type="button"
+            aria-pressed={inGlobal}
+            onClick={() => select({ level: 'global' })}
+            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition ${inGlobal ? 'bg-brand/25 font-medium text-ink' : 'text-ink-soft hover:bg-white/10 hover:text-ink'}`}
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+            </svg>
+            <span className="hidden sm:inline">Global chat</span>
+          </button>
+        )}
         <button
           type="button"
           onClick={toggle}

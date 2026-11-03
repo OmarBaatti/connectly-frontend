@@ -40,7 +40,7 @@ export function MapView({ theme, onReady }: { theme: Theme; onReady?: (map: MapL
           maxPitch: 70,
           attributionControl: { compact: true },
         })
-        map.addControl(new NavigationControl({ visualizePitch: true }), 'bottom-right')
+        map.addControl(new NavigationControl({ visualizePitch: true }), 'bottom-left')
         // The credit (required by the OpenStreetMap and OpenFreeMap licences) stays on the map as an "i" button
         // instead of an open text line; it is also listed in Settings under About.
         map.once('load', () => {

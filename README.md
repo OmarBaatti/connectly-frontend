@@ -36,6 +36,7 @@ src/
   api/      typed REST client (generated schema, auth header, error shape)
   auth/     session store (token and user) and the login and register calls
   components/  shared pieces (header, avatar, buttons, form field, auth card)
+  chat/     the chat drawer: messages, composer, reactions, polling and merging
   map/      map view and the map style (blue palette, borders, 3D buildings)
   zones/    country and region zones: shapes, hover, click rules, breadcrumb
   pages/    one file per screen; settings/ holds one file per settings tab
@@ -57,6 +58,16 @@ sources into `.cache/` once.
 
 **Clicking:** the first click in a country opens its chat. A click on a region of that country opens the region's
 chat, moves between regions, and a second click on the same region goes back to the country. The ocean does nothing.
+
+## Chat
+
+The drawer on the right shows the chat of whatever is selected on the map (a country, a region, or the Global chat
+button in the top bar). Messages are plain Unicode text up to 2,000 characters, shown exactly as typed (never as
+markup). You can edit and delete your own messages, moderators and admins can delete anyone's, and you can react or
+report someone else's. The newest page is fetched every 4 seconds and merged into what is shown (`chat/merge.ts`), so
+new messages, edits, deletions and reactions all arrive the same way; older messages load on request and the view
+keeps your place. A mute, a rate limit or any other refusal is shown under the box in words, with times in your own
+time zone. Live push (WebSocket) replaces the polling in a later phase.
 
 ## Notes
 

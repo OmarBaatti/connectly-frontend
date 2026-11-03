@@ -33,8 +33,10 @@ The backend is the one handed in for the exam; this client is the base of the pr
 Each phase ends with the app working, tests passing and a commit. The backend is extended only when a screen needs it.
 
 **Done:** F0 (project, theme, login and register, map), F1 (refresh-token sessions, settings with profile, photo,
-password, appearance, account and credits) and F2 (country and region zones with hover, click rules and breadcrumb; the
-chat drawer that the selection opens is F3). The map was also calmed: roads only from zoom 10, our own country and
+password, appearance, account and credits) and F2 (country and region zones with hover, click rules and breadcrumb) and F3 (the
+chat drawer: messages, load older, post, edit, delete, reactions, report, and a Global chat button). F3 needed no
+backend change: instead of an `after` parameter the newest page is fetched every 4 seconds and merged, which also
+brings in edits, deletions and reactions that `after` would miss. WebSocket replaces the polling in F10. The map was also calmed: roads only from zoom 10, our own country and
 region borders in both themes, glass controls, collapsed credit. The top bar is a placeholder that grows in F2 to F5
 (global chat button, people search, subjects menu).
 
@@ -43,7 +45,7 @@ region borders in both themes, glass controls, collapsed credit. The top bar is 
 | F0 | Project, theme, app shell, typed API client, login and register, empty map with buildings | CORS already allows 5173; none needed |
 | F1 | Session handling (refresh), profile and avatar, settings skeleton | Refresh tokens |
 | F2 | Zones on the map (countries, regions), hover and click, breadcrumb | Zones endpoint: countries and regions with their room ids; polygons from Natural Earth; region list aligned with Natural Earth |
-| F3 | Chat drawer: messages, load older, post, edit, delete, reactions, report | `after` parameter for messages; later the WebSocket |
+| F3 | Chat drawer: messages, load older, post, edit, delete, reactions, report | None (polling the newest page); the WebSocket comes in F10 |
 | F4 | Pins and clusters, your pin, location settings and onboarding | Map endpoint: users inside the visible area grouped by zoom |
 | F5 | People list with search and filters, profile cards, online status | Public user directory; "show me in the list" setting; presence |
 | F6 | Subjects menu | Subject icon (default icons plus upload) |
