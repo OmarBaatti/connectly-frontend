@@ -5,13 +5,21 @@ export interface ApiProblem {
   violations?: { field?: string; message?: string }[]
 }
 
+/** Used when the answer is not our JSON error shape (for example a proxy or a CORS refusal). */
+function fallbackMessage(status: number): string {
+  if (status === 403) return 'The server refused the request.'
+  if (status === 502 || status === 503 || status === 504) return 'The server is not responding. Is the backend running?'
+  if (status === 429) return 'Too many attempts. Wait a moment and try again.'
+  return 'Something went wrong. Try again.'
+}
+
 export class ApiFailure extends Error {
   readonly status: number
   readonly violations: Record<string, string>
 
   constructor(problem: unknown, status: number) {
     const p = (typeof problem === 'object' && problem !== null ? problem : {}) as ApiProblem
-    super(p.message ?? 'Something went wrong. Try again.')
+    super(p.message ?? fallbackMessage(status))
     this.status = status
     this.violations = Object.fromEntries(
       (p.violations ?? []).filter((v) => v.field && v.message).map((v) => [v.field as string, v.message as string]),

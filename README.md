@@ -13,9 +13,10 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:5173>. The dev server forwards `/api`, `/graphql` and `/uploads` to the backend, so no CORS
-setup is needed. The backend only accepts requests from the origins in its `CORS_ALLOWED_ORIGINS` setting (by default
-ports 3000 and 5173), so keep the dev server on 5173 or add the new port there.
+Open <http://localhost:5173>. The dev server (and `npm run preview`, usually on port 4173) forwards `/api`, `/graphql`
+and `/uploads` to the backend and drops the browser's `Origin` header on the way, so the backend's strict CORS list
+never gets in the way, whatever port the page is on. A frontend served from another address in production would need
+that address in the backend's `CORS_ALLOWED_ORIGINS` setting.
 
 | Command | What it does |
 |---|---|
