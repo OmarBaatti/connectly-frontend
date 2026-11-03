@@ -4,6 +4,8 @@ import { useTheme } from '../theme/theme'
 import { usePeopleUi } from '../people/peopleUi'
 import { useSocialUi } from '../social/socialUi'
 import { useStatsUi } from '../stats/statsUi'
+import { isStaff } from '../staff/types'
+import { useModOverview } from '../staff/useStaff'
 import { badgeCount, badgeText } from '../social/types'
 import { useNotifications } from '../social/useSocial'
 import { useZoneStore } from '../zones/zoneStore'
@@ -38,6 +40,8 @@ export function AppHeader({ onMap = false }: { onMap?: boolean }) {
   const toggleInbox = useSocialUi((s) => s.toggle)
   const openTab = useSocialUi((s) => s.openTab)
   const summary = useNotifications({ enabled: onMap }).data
+  const staff = isStaff(user?.role)
+  const openReports = useModOverview(staff).data?.openReports ?? 0
   const waiting = summary ? badgeCount(summary) : 0
   const dark = theme === 'dark'
 
@@ -115,6 +119,23 @@ export function AppHeader({ onMap = false }: { onMap?: boolean }) {
         >
           <ThemeIcon dark={dark} />
         </button>
+        {staff && (
+          <Link
+            to="/moderation"
+            aria-label={openReports > 0 ? `Moderation, ${openReports} open reports` : 'Moderation'}
+            className="relative grid size-9 place-items-center rounded-full text-ink-soft transition hover:bg-white/10 hover:text-ink"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+            {openReports > 0 && (
+              <span aria-hidden className="absolute -top-0.5 -right-0.5 grid min-w-4.5 place-items-center rounded-full bg-brand px-1 text-[10px] leading-4.5 font-bold text-brand-ink">
+                {badgeText(openReports)}
+              </span>
+            )}
+          </Link>
+        )}
         <Link
           to="/settings"
           aria-label="Settings and profile"

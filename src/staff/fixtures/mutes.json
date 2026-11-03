@@ -1,0 +1,25 @@
+{
+  "content": [
+    {
+      "id": 342,
+      "user": {
+        "id": 9741,
+        "username": "rudemw0plxue",
+        "profileImageUrl": null
+      },
+      "mutedBy": {
+        "id": 7,
+        "username": "mario_mw0ik6kax",
+        "profileImageUrl": null
+      },
+      "reason": "Cooling off",
+      "createdAt": "2026-11-03T13:14:19.682988Z",
+      "expiresAt": "2026-11-03T14:14:19.682988Z",
+      "active": true
+    }
+  ],
+  "page": 0,
+  "size": 3,
+  "totalElements": 1,
+  "totalPages": 1
+}

@@ -1,0 +1,25 @@
+{
+  "openReports": 2,
+  "oldestOpenReportAt": "2026-11-03T12:46:08.544625Z",
+  "reportsOpenedLast7Days": 31,
+  "reportsClosedLast7Days": 29,
+  "averageResolutionHours": 0,
+  "activeMutes": 1,
+  "activeBans": 1,
+  "mutesLast7Days": 15,
+  "bansLast7Days": 15,
+  "mostReportedUsers": [
+    {
+      "id": 9720,
+      "username": "mario_mw0oljvex",
+      "openReports": 2
+    }
+  ],
+  "workloadLast30Days": [
+    {
+      "id": 7,
+      "username": "mario_mw0ik6kax",
+      "reportsClosed": 29
+    }
+  ]
+}

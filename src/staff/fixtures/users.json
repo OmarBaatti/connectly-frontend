@@ -1,0 +1,17 @@
+{
+  "content": [
+    {
+      "id": 9741,
+      "username": "rudemw0plxue",
+      "role": "USER",
+      "registeredAt": "2026-11-03T13:14:19.292511Z",
+      "banned": false,
+      "mutedUntil": null,
+      "openReports": 1
+    }
+  ],
+  "page": 0,
+  "size": 20,
+  "totalElements": 1,
+  "totalPages": 1
+}

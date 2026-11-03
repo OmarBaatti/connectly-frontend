@@ -1,0 +1,92 @@
+{
+  "content": [
+    {
+      "id": 657,
+      "status": "OPEN",
+      "reason": "Insulting other users",
+      "createdAt": "2026-11-03T12:46:08.544625Z",
+      "reporter": {
+        "id": 9721,
+        "username": "luigi_mw0oljve",
+        "profileImageUrl": null
+      },
+      "message": {
+        "id": 4046,
+        "kind": "ROOM",
+        "roomId": 1,
+        "conversationId": null,
+        "content": "Hello everyone! (edited)",
+        "createdAt": "2026-11-03T12:46:04.730998Z",
+        "deleted": false,
+        "sender": {
+          "id": 9720,
+          "username": "mario_mw0oljvex",
+          "profileImageUrl": null
+        }
+      },
+      "reportsOnMessage": 1,
+      "handledBy": null,
+      "handledAt": null
+    },
+    {
+      "id": 658,
+      "status": "OPEN",
+      "reason": "Threatening me",
+      "createdAt": "2026-11-03T12:46:08.639742Z",
+      "reporter": {
+        "id": 9721,
+        "username": "luigi_mw0oljve",
+        "profileImageUrl": null
+      },
+      "message": {
+        "id": 4048,
+        "kind": "DIRECT",
+        "roomId": null,
+        "conversationId": 437,
+        "content": "Hi! (edited)",
+        "createdAt": "2026-11-03T12:46:07.126971Z",
+        "deleted": false,
+        "sender": {
+          "id": 9720,
+          "username": "mario_mw0oljvex",
+          "profileImageUrl": null
+        }
+      },
+      "reportsOnMessage": 1,
+      "handledBy": null,
+      "handledAt": null
+    },
+    {
+      "id": 659,
+      "status": "OPEN",
+      "reason": "Insults",
+      "createdAt": "2026-11-03T13:14:19.584130Z",
+      "reporter": {
+        "id": 9742,
+        "username": "repmw0plxue",
+        "profileImageUrl": null
+      },
+      "message": {
+        "id": 4065,
+        "kind": "ROOM",
+        "roomId": 1,
+        "conversationId": null,
+        "content": "something against the rules",
+        "createdAt": "2026-11-03T13:14:19.535273Z",
+        "deleted": false,
+        "sender": {
+          "id": 9741,
+          "username": "rudemw0plxue",
+          "profileImageUrl": null
+        }
+      },
+      "reportsOnMessage": 1,
+      "handledBy": null,
+      "handledAt": null
+    }
+  ],
+  "page": 0,
+  "size": 3,
+  "totalElements": 3,
+  "totalPages": 1
+}

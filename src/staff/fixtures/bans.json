@@ -1,0 +1,25 @@
+{
+  "content": [
+    {
+      "id": 352,
+      "user": {
+        "id": 9742,
+        "username": "repmw0plxue",
+        "profileImageUrl": null
+      },
+      "bannedBy": {
+        "id": 7,
+        "username": "mario_mw0ik6kax",
+        "profileImageUrl": null
+      },
+      "reason": "Spam",
+      "createdAt": "2026-11-03T13:14:19.701502Z",
+      "liftedAt": null,
+      "active": true
+    }
+  ],
+  "page": 0,
+  "size": 3,
+  "totalElements": 1,
+  "totalPages": 1
+}

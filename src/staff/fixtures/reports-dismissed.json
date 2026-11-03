@@ -1,0 +1,72 @@
+{
+  "content": [
+    {
+      "id": 659,
+      "status": "DISMISSED",
+      "reason": "Insults",
+      "createdAt": "2026-11-03T13:14:19.584130Z",
+      "reporter": {
+        "id": 9742,
+        "username": "repmw0plxue",
+        "profileImageUrl": null
+      },
+      "message": {
+        "id": 4065,
+        "kind": "ROOM",
+        "roomId": 1,
+        "conversationId": null,
+        "content": "something against the rules",
+        "createdAt": "2026-11-03T13:14:19.535273Z",
+        "deleted": false,
+        "sender": {
+          "id": 9741,
+          "username": "rudemw0plxue",
+          "profileImageUrl": null
+        }
+      },
+      "reportsOnMessage": 1,
+      "handledBy": {
+        "id": 7,
+        "username": "mario_mw0ik6kax",
+        "profileImageUrl": null
+      },
+      "handledAt": "2026-11-03T13:14:19.772118Z"
+    },
+    {
+      "id": 656,
+      "status": "DISMISSED",
+      "reason": "Threatening me",
+      "createdAt": "2026-11-03T12:45:45.532965Z",
+      "reporter": {
+        "id": 9719,
+        "username": "luigi_mw0ol18l",
+        "profileImageUrl": null
+      },
+      "message": {
+        "id": 4041,
+        "kind": "DIRECT",
+        "roomId": null,
+        "conversationId": 436,
+        "content": "Hi! (edited)",
+        "createdAt": "2026-11-03T12:45:43.981911Z",
+        "deleted": false,
+        "sender": {
+          "id": 9718,
+          "username": "mario_mw0ol18lx",
+          "profileImageUrl": null
+        }
+      },
+      "reportsOnMessage": 1,
+      "handledBy": {
+        "id": 7,
+        "username": "mario_mw0ik6kax",
+        "profileImageUrl": null
+      },
+      "handledAt": "2026-11-03T12:46:11.637511Z"
+    }
+  ],
+  "page": 0,
+  "size": 2,
+  "totalElements": 15,
+  "totalPages": 8
+}

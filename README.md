@@ -39,6 +39,7 @@ src/
   chat/     the chat drawer: messages, composer, reactions, polling and merging
   pins/     people on the map: bubbles, photos, your own pin, viewport handling
   subjects/ the subjects menu and icons (fixtures/ holds the real API response)
+  staff/    the moderation console (/moderation): reports, people, mutes and bans, overview (fixtures/ holds real API responses)
   stats/    the statistics panel: bar chart, tiles and rankings (fixtures/ holds real API responses)
   social/   the bell and inbox panel: private conversations, friends, friend requests (fixtures/ holds real API responses)
   people/   the people panel: search, filters, profile cards, online dots (fixtures/ holds real API responses used by tests)

@@ -25,6 +25,8 @@ function backend(options: { createStatus?: number; createBody?: unknown; imageSt
       const url = new URL(request.url)
       const isForm = (request.headers.get('content-type') ?? '').includes('multipart')
       if (url.pathname === '/api/categories') return json(categories)
+      // The header's badge for staff asks for the open reports; it is not what these tests are about.
+      if (url.pathname === '/api/moderation/stats') return json({})
       calls.push({ method: request.method, path: url.pathname, body: isForm ? undefined : request.method === 'GET' || request.method === 'DELETE' ? undefined : await request.json(), isForm })
       if (url.pathname === '/api/admin/categories' && request.method === 'POST') {
         if (options.createStatus) return json(options.createBody ?? { message: 'refused' }, options.createStatus)

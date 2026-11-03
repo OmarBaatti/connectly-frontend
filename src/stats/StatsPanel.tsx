@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { describeError } from '../api/errors'
+import { Tile } from '../components/Tile'
 import { PersonAvatar } from '../people/PersonAvatar'
 import { usePeopleUi } from '../people/peopleUi'
 import { roomOf, type Selection } from '../zones/selection'
@@ -25,16 +26,6 @@ function Failed({ error }: { error: unknown }) {
     <p role="alert" className="p-6 text-center text-sm text-danger">
       {describeError(error)}
     </p>
-  )
-}
-
-function Tile({ label, value, hint }: { label: string; value: string; hint?: string }) {
-  return (
-    <div className="rounded-2xl border border-edge bg-white/5 px-3 py-2.5">
-      <dt className="text-xs text-ink-soft">{label}</dt>
-      <dd className="text-xl font-semibold tabular-nums">{value}</dd>
-      {hint && <p className="text-[11px] text-ink-soft">{hint}</p>}
-    </div>
   )
 }
 
