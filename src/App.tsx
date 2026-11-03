@@ -3,6 +3,7 @@ import { useSession } from './auth/session'
 import { LoginPage } from './pages/LoginPage'
 import { MapPage } from './pages/MapPage'
 import { RegisterPage } from './pages/RegisterPage'
+import { SettingsPage } from './pages/settings/SettingsPage'
 
 /** Pages that need a session send everyone else to the login page. */
 function RequireSession() {
@@ -25,6 +26,8 @@ export default function App() {
       </Route>
       <Route element={<RequireSession />}>
         <Route path="/" element={<MapPage />} />
+        <Route path="/settings" element={<Navigate to="/settings/profile" replace />} />
+        <Route path="/settings/:tab" element={<SettingsPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

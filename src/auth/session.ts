@@ -3,60 +3,48 @@ import type { components } from '../api/schema'
 
 export type User = components['schemas']['UserResponse']
 
-const KEY = 'connectly.session'
+/**
+ * The access token lives only in memory, so a script injected into the page cannot find it in storage.
+ * The long-lived part of the login is the refresh cookie, which scripts cannot read at all. This hint
+ * only says "this browser had a login", so a first-time visitor does not trigger a pointless refresh call.
+ */
+const HINT = 'connectly.session'
 
-interface Stored {
-  token: string
-  user: User
-  expiresAt: number
-}
-
-/** Storage can be missing or throw (private windows, blocked site data), so every access is guarded. */
-function load(): Stored | null {
+export function hasSessionHint(): boolean {
   try {
-    const raw = localStorage.getItem(KEY)
-    if (!raw) return null
-    const stored = JSON.parse(raw) as Stored
-    return stored.token && stored.expiresAt > Date.now() ? stored : null
+    return localStorage.getItem(HINT) === '1'
   } catch {
-    return null
+    return false
   }
 }
 
-function save(value: Stored | null) {
+function setHint(on: boolean) {
   try {
-    if (value) localStorage.setItem(KEY, JSON.stringify(value))
-    else localStorage.removeItem(KEY)
+    if (on) localStorage.setItem(HINT, '1')
+    else localStorage.removeItem(HINT)
   } catch {
-    /* the session then lasts until the tab closes */
+    /* storage blocked: the user simply logs in again after a reload */
   }
 }
 
 interface SessionState {
   token: string | null
   user: User | null
-  setSession: (token: string, user: User, expiresInSeconds: number) => void
+  setSession: (token: string, user: User) => void
   setUser: (user: User) => void
   clear: () => void
 }
 
-const initial = load()
-
-export const useSession = create<SessionState>((set, get) => ({
-  token: initial?.token ?? null,
-  user: initial?.user ?? null,
-  setSession: (token, user, expiresInSeconds) => {
-    save({ token, user, expiresAt: Date.now() + expiresInSeconds * 1000 })
+export const useSession = create<SessionState>((set) => ({
+  token: null,
+  user: null,
+  setSession: (token, user) => {
+    setHint(true)
     set({ token, user })
   },
-  setUser: (user) => {
-    const { token } = get()
-    const stored = load()
-    if (token && stored) save({ ...stored, user })
-    set({ user })
-  },
+  setUser: (user) => set({ user }),
   clear: () => {
-    save(null)
+    setHint(false)
     set({ token: null, user: null })
   },
 }))

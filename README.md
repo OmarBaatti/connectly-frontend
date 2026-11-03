@@ -34,17 +34,19 @@ Set `VITE_API_URL` to point the app at a backend on another address (for a produ
 src/
   api/      typed REST client (generated schema, auth header, error shape)
   auth/     session store (token and user) and the login and register calls
-  components/  shared pieces (form field, auth card)
-  map/      map view and the map style (blue palette, 3D buildings)
-  pages/    one file per screen
+  components/  shared pieces (header, avatar, buttons, form field, auth card)
+  map/      map view and the map style (blue palette, borders, 3D buildings)
+  pages/    one file per screen; settings/ holds one file per settings tab
   theme/    dark and light theme
 ```
 
 ## Notes
 
-- **Session storage.** The access token is kept in `localStorage`, which any script on the page could read. That is
-  acceptable while the app has no user-generated HTML; the refresh-token phase will move the long-lived part to an
-  `HttpOnly` cookie.
+- **Sessions.** The access token (15 minutes) lives only in memory. The long-lived part is a refresh token in an
+  `HttpOnly` cookie that scripts cannot read. When a request is refused for an expired token the client refreshes once
+  (shared between simultaneous requests) and repeats it, and on a page load it logs a returning visitor back in. The
+  only thing kept in `localStorage` is a flag saying this browser had a login. This needs the page and the API on one
+  origin, which the dev and preview proxies provide.
 - **Map tiles** come from OpenFreeMap (no key needed). They are recoloured in `src/map/style.ts`.
 - **The map needs a visible browser window.** MapLibre loads tiles from animation frames, which browsers pause for
   hidden windows.

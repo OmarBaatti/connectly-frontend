@@ -23,16 +23,17 @@ function apply(theme: Theme) {
 
 interface ThemeState {
   theme: Theme
+  setTheme: (theme: Theme) => void
   toggle: () => void
 }
 
 export const useTheme = create<ThemeState>((set, get) => ({
   theme: load(),
-  toggle: () => {
-    const next: Theme = get().theme === 'dark' ? 'light' : 'dark'
-    apply(next)
-    set({ theme: next })
+  setTheme: (theme) => {
+    apply(theme)
+    set({ theme })
   },
+  toggle: () => get().setTheme(get().theme === 'dark' ? 'light' : 'dark'),
 }))
 
 /** Called once before the first render so the page never flashes the wrong theme. */

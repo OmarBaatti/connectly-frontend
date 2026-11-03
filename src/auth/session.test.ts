@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { useSession } from './session'
+import { hasSessionHint, useSession } from './session'
 
 const user = { id: 1, username: 'omar', email: 'omar@test.dev' }
 
@@ -9,20 +9,26 @@ describe('session store', () => {
     useSession.getState().clear()
   })
 
-  it('keeps the token and user after logging in', () => {
-    useSession.getState().setSession('abc', user, 3600)
+  it('keeps the token in memory only, never in storage', () => {
+    useSession.getState().setSession('abc', user)
 
     expect(useSession.getState().token).toBe('abc')
     expect(useSession.getState().user?.username).toBe('omar')
-    expect(JSON.parse(localStorage.getItem('connectly.session')!).token).toBe('abc')
+    expect(JSON.stringify({ ...localStorage })).not.toContain('abc')
+  })
+
+  it('remembers only that this browser had a login', () => {
+    expect(hasSessionHint()).toBe(false)
+    useSession.getState().setSession('abc', user)
+    expect(hasSessionHint()).toBe(true)
   })
 
   it('forgets everything on clear', () => {
-    useSession.getState().setSession('abc', user, 3600)
+    useSession.getState().setSession('abc', user)
     useSession.getState().clear()
 
     expect(useSession.getState().token).toBeNull()
-    expect(localStorage.getItem('connectly.session')).toBeNull()
+    expect(hasSessionHint()).toBe(false)
   })
 
   it('still works when storage throws', () => {
@@ -31,7 +37,7 @@ describe('session store', () => {
       throw new Error('blocked')
     }
     try {
-      expect(() => useSession.getState().setSession('abc', user, 3600)).not.toThrow()
+      expect(() => useSession.getState().setSession('abc', user)).not.toThrow()
       expect(useSession.getState().token).toBe('abc')
     } finally {
       Storage.prototype.setItem = original
