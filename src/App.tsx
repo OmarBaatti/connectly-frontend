@@ -1,5 +1,6 @@
 import { Navigate, Outlet, Route, Routes } from 'react-router'
 import { useSession } from './auth/session'
+import { useLive } from './live/useLive'
 import { LoginPage } from './pages/LoginPage'
 import { MapPage } from './pages/MapPage'
 import { RegisterPage } from './pages/RegisterPage'
@@ -9,7 +10,20 @@ import { StaffPage } from './staff/StaffPage'
 /** Pages that need a session send everyone else to the login page. */
 function RequireSession() {
   const token = useSession((s) => s.token)
-  return token ? <Outlet /> : <Navigate to="/login" replace />
+  return token ? (
+    <>
+      <LiveConnection />
+      <Outlet />
+    </>
+  ) : (
+    <Navigate to="/login" replace />
+  )
+}
+
+/** Keeps the live connection open while someone is logged in; draws nothing. */
+function LiveConnection() {
+  useLive()
+  return null
 }
 
 /** Login and register are for visitors; a logged-in user goes straight to the map. */

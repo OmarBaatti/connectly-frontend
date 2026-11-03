@@ -14,7 +14,15 @@ const forward = {
     proxy.on('proxyReq', (request) => request.removeHeader('origin')),
 }
 
-const proxy = { '/api': forward, '/graphql': forward, '/uploads': forward }
+// The live socket is forwarded the same way: its upgrade request also loses the Origin header.
+const socket = {
+  target: backend,
+  ws: true,
+  configure: (proxy: { on: (event: 'proxyReqWs', handler: (req: { removeHeader: (name: string) => void }) => void) => void }) =>
+    proxy.on('proxyReqWs', (request) => request.removeHeader('origin')),
+}
+
+const proxy = { '/api': forward, '/graphql': forward, '/uploads': forward, '/ws': socket }
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],

@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api } from '../api/client'
 import { request } from '../api/request'
+import { usePollMs } from '../live/liveStatus'
 import { append, mergeLatest, prependOlder, remove, replace, withReactions } from '../chat/merge'
 import { toReactions, type ChatMessage } from '../chat/types'
 import { POLL_MS, type RoomChat } from '../chat/useRoomChat'
@@ -17,10 +18,11 @@ const chatKey = (conversationId: number) => ['conversation-chat', conversationId
 export function useConversationChat(conversationId: number) {
   const queryClient = useQueryClient()
   const key = chatKey(conversationId)
+  const pollMs = usePollMs(POLL_MS)
 
   const chat = useQuery({
     queryKey: key,
-    refetchInterval: POLL_MS,
+    refetchInterval: pollMs,
     gcTime: 5 * 60_000,
     queryFn: async (): Promise<RoomChat> => {
       const page = await request(api.GET('/api/conversations/{conversationId}/messages', { params: { path: { conversationId }, query: { size: PAGE_SIZE } } }))

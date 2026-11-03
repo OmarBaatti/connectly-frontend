@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api } from '../api/client'
 import { request } from '../api/request'
+import { usePollMs } from '../live/liveStatus'
 import { useSocialUi } from './socialUi'
 import { toConversation, toFriend, toFriendRequest, toSummary } from './types'
 
@@ -11,44 +12,48 @@ const LIST_SIZE = 50
 
 /** What waits for you: unread messages, friend requests, a mute. Asked every few seconds while the map is open. */
 export function useNotifications({ enabled = true }: { enabled?: boolean } = {}) {
+  const pollMs = usePollMs(NOTIFICATION_POLL_MS)
   return useQuery({
     queryKey: ['notifications'],
     enabled,
     queryFn: () => request(api.GET('/api/notifications/summary')),
     select: toSummary,
-    refetchInterval: NOTIFICATION_POLL_MS,
+    refetchInterval: pollMs,
     staleTime: 5_000,
   })
 }
 
 /** Your private conversations, most recently active first. */
 export function useInbox(enabled = true) {
+  const pollMs = usePollMs(8_000)
   return useQuery({
     queryKey: ['inbox'],
     enabled,
     queryFn: () => request(api.GET('/api/conversations', { params: { query: { size: LIST_SIZE } } })),
     select: (page) => (page?.content ?? []).map(toConversation),
-    refetchInterval: 8_000,
+    refetchInterval: pollMs,
   })
 }
 
 export function useFriends(enabled = true) {
+  const pollMs = usePollMs(30_000)
   return useQuery({
     queryKey: ['friends'],
     enabled,
     queryFn: () => request(api.GET('/api/friends', { params: { query: { size: LIST_SIZE } } })),
     select: (page) => (page?.content ?? []).map(toFriend),
-    refetchInterval: 30_000,
+    refetchInterval: pollMs,
   })
 }
 
 export function useFriendRequests(direction: 'INCOMING' | 'OUTGOING', enabled = true) {
+  const pollMs = usePollMs(15_000)
   return useQuery({
     queryKey: ['friend-requests', direction],
     enabled,
     queryFn: () => request(api.GET('/api/friends/requests', { params: { query: { direction, size: LIST_SIZE } } })),
     select: (page) => (page?.content ?? []).map(toFriendRequest),
-    refetchInterval: 15_000,
+    refetchInterval: pollMs,
   })
 }
 
