@@ -1,0 +1,18 @@
+{
+  "id": 6757,
+  "username": "pin_demo_rome3_45gd",
+  "firstName": "rome3",
+  "profileImageUrl": null,
+  "role": "USER",
+  "registeredAt": "2026-11-03T11:17:27.796367Z",
+  "location": {
+    "mode": "SHIFTED",
+    "countryCode": "IT",
+    "countryName": "Italy",
+    "regionName": "Lazio",
+    "latitude": 41.89205233344254,
+    "longitude": 12.569891401806444
+  },
+  "online": false,
+  "relationship": "NONE"
+}

@@ -5,6 +5,8 @@ import { AppHeader } from '../components/AppHeader'
 import { LocationPicker } from '../location/LocationPicker'
 import { OnboardingDialog } from '../location/OnboardingDialog'
 import { MapView } from '../map/MapView'
+import { useMapStore } from '../map/mapStore'
+import { PeoplePanel } from '../people/PeoplePanel'
 import { PinLayer } from '../pins/PinLayer'
 import { useTheme } from '../theme/theme'
 import { ZoneBreadcrumb } from '../zones/ZoneBreadcrumb'
@@ -22,6 +24,7 @@ export function MapPage() {
         theme={theme}
         onReady={(ready) => {
           setMap(ready)
+          useMapStore.getState().setMap(ready)
           // Only in builds made for the browser tests (VITE_E2E=1): lets them find where a place is on screen.
           if (import.meta.env.VITE_E2E) (window as unknown as { __map: MapLibreMap | null }).__map = ready
         }}
@@ -30,11 +33,12 @@ export function MapPage() {
       <PinLayer map={map} />
       <div className="pointer-events-none absolute top-4 right-4 left-4 z-10 flex flex-col gap-2">
         <div className="pointer-events-auto">
-          <AppHeader showGlobalChat />
+          <AppHeader onMap />
         </div>
         <ZoneBreadcrumb />
       </div>
       <LocationPicker map={map} />
+      <PeoplePanel />
       <ChatDrawer />
       <ZoneHover />
       <OnboardingDialog />

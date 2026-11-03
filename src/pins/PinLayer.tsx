@@ -1,7 +1,8 @@
-import { Marker, Popup, type Map as MapLibreMap } from 'maplibre-gl'
+import { Marker, type Map as MapLibreMap } from 'maplibre-gl'
 import { useEffect, useRef, useState } from 'react'
 import { useSession } from '../auth/session'
 import { useMyLocation } from '../location/useMyLocation'
+import { usePeopleUi } from '../people/peopleUi'
 import { clusterElement, ownElement, personElement } from './elements'
 import type { MapPin } from './types'
 import { usePins } from './usePins'
@@ -19,13 +20,6 @@ function remove(marker: Marker) {
   } catch {
     /* the map was already taken down */
   }
-}
-
-function card(user: NonNullable<MapPin['user']>): HTMLElement {
-  const box = document.createElement('div')
-  box.className = 'text-sm font-medium'
-  box.textContent = user.username
-  return box
 }
 
 /**
@@ -76,7 +70,8 @@ export function PinLayer({ map }: { map: MapLibreMap | null }) {
       element.addEventListener('click', (event) => {
         event.stopPropagation()
         if (person) {
-          new Popup({ closeButton: false, offset: 26 }).setLngLat([pin.longitude, pin.latitude]).setDOMContent(card(person)).addTo(map)
+          // A person's pin opens their card in the people panel.
+          usePeopleUi.getState().openProfile(person.id)
         } else {
           map.easeTo({ center: [pin.longitude, pin.latitude], zoom: Math.min(map.getZoom() + 2.5, 16), duration: 600 })
         }

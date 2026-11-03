@@ -1,0 +1,50 @@
+{
+  "content": [
+    {
+      "id": 6757,
+      "username": "pin_demo_rome3_45gd",
+      "firstName": "rome3",
+      "profileImageUrl": null,
+      "countryCode": "IT",
+      "countryName": "Italy",
+      "regionName": "Lazio",
+      "latitude": 41.89205233344254,
+      "longitude": 12.569891401806444,
+      "distanceKm": 5.9,
+      "online": false,
+      "relationship": "NONE"
+    },
+    {
+      "id": 6755,
+      "username": "pin_demo_rome1_8p70",
+      "firstName": "rome1",
+      "profileImageUrl": null,
+      "countryCode": "IT",
+      "countryName": "Italy",
+      "regionName": "Lazio",
+      "latitude": 41.81320938914392,
+      "longitude": 12.500721433720514,
+      "distanceKm": 9.7,
+      "online": false,
+      "relationship": "NONE"
+    },
+    {
+      "id": 6756,
+      "username": "pin_demo_rome2_5jgi",
+      "firstName": "rome2",
+      "profileImageUrl": null,
+      "countryCode": "IT",
+      "countryName": "Italy",
+      "regionName": "Lazio",
+      "latitude": 41.803337930519724,
+      "longitude": 12.493920516170192,
+      "distanceKm": 10.8,
+      "online": false,
+      "relationship": "NONE"
+    }
+  ],
+  "page": 0,
+  "size": 4,
+  "totalElements": 3,
+  "totalPages": 1
+}

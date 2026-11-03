@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { useSession } from '../auth/session'
 import { useTheme } from '../theme/theme'
+import { usePeopleUi } from '../people/peopleUi'
 import { useZoneStore } from '../zones/zoneStore'
 import { Avatar } from './Avatar'
 
@@ -20,10 +21,12 @@ function ThemeIcon({ dark }: { dark: boolean }) {
 }
 
 /** The bar across the top: where you are on the left, theme and account on the right. */
-export function AppHeader({ showGlobalChat = false }: { showGlobalChat?: boolean }) {
+export function AppHeader({ onMap = false }: { onMap?: boolean }) {
   const user = useSession((s) => s.user)
   const inGlobal = useZoneStore((s) => s.selection.level === 'global')
   const select = useZoneStore((s) => s.select)
+  const peopleOpen = usePeopleUi((s) => s.open)
+  const togglePeople = usePeopleUi((s) => s.toggle)
   const { theme, toggle } = useTheme()
   const dark = theme === 'dark'
 
@@ -34,7 +37,21 @@ export function AppHeader({ showGlobalChat = false }: { showGlobalChat?: boolean
         <span className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">Connectly</span>
       </Link>
       <div className="ml-auto flex items-center gap-1.5">
-        {showGlobalChat && (
+        {onMap && (
+          <button
+            type="button"
+            aria-pressed={peopleOpen}
+            onClick={togglePeople}
+            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition ${peopleOpen ? 'bg-brand/25 font-medium text-ink' : 'text-ink-soft hover:bg-white/10 hover:text-ink'}`}
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+              <circle cx="9" cy="8" r="3.5" />
+              <path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 5a3.5 3.5 0 010 6.5M18 14.5c2 .6 3.2 2.4 3.5 5" />
+            </svg>
+            <span className="hidden sm:inline">People</span>
+          </button>
+        )}
+        {onMap && (
           <button
             type="button"
             aria-pressed={inGlobal}

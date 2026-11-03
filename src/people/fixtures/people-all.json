@@ -1,0 +1,92 @@
+{
+  "content": [
+    {
+      "id": 6216,
+      "username": "luigi_mw0ik6ka",
+      "firstName": "Luigi",
+      "profileImageUrl": null,
+      "countryCode": null,
+      "countryName": null,
+      "regionName": null,
+      "latitude": null,
+      "longitude": null,
+      "distanceKm": null,
+      "online": false,
+      "relationship": "NONE"
+    },
+    {
+      "id": 6218,
+      "username": "luigi_mw0ikyi9",
+      "firstName": "Luigi",
+      "profileImageUrl": null,
+      "countryCode": null,
+      "countryName": null,
+      "regionName": null,
+      "latitude": null,
+      "longitude": null,
+      "distanceKm": null,
+      "online": false,
+      "relationship": "NONE"
+    },
+    {
+      "id": 6220,
+      "username": "luigi_mw0il8ty",
+      "firstName": "Luigi",
+      "profileImageUrl": null,
+      "countryCode": null,
+      "countryName": null,
+      "regionName": null,
+      "latitude": null,
+      "longitude": null,
+      "distanceKm": null,
+      "online": false,
+      "relationship": "NONE"
+    },
+    {
+      "id": 6223,
+      "username": "luigi_mw0in2bd",
+      "firstName": "Luigi",
+      "profileImageUrl": null,
+      "countryCode": null,
+      "countryName": null,
+      "regionName": null,
+      "latitude": null,
+      "longitude": null,
+      "distanceKm": null,
+      "online": false,
+      "relationship": "NONE"
+    },
+    {
+      "id": 6225,
+      "username": "luigi_mw0ine7d",
+      "firstName": "Luigi",
+      "profileImageUrl": null,
+      "countryCode": null,
+      "countryName": null,
+      "regionName": null,
+      "latitude": null,
+      "longitude": null,
+      "distanceKm": null,
+      "online": false,
+      "relationship": "NONE"
+    },
+    {
+      "id": 6660,
+      "username": "luigi_mw0kaaso",
+      "firstName": "Luigi",
+      "profileImageUrl": null,
+      "countryCode": null,
+      "countryName": null,
+      "regionName": null,
+      "latitude": null,
+      "longitude": null,
+      "distanceKm": null,
+      "online": false,
+      "relationship": "NONE"
+    }
+  ],
+  "page": 0,
+  "size": 6,
+  "totalElements": 42,
+  "totalPages": 7
+}

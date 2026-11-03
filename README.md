@@ -38,6 +38,7 @@ src/
   components/  shared pieces (header, avatar, buttons, form field, auth card)
   chat/     the chat drawer: messages, composer, reactions, polling and merging
   pins/     people on the map: bubbles, photos, your own pin, viewport handling
+  people/   the people panel: search, filters, profile cards, online dots (fixtures/ holds real API responses used by tests)
   location/ privacy modes, choosing a place, the first-run dialog
   map/      map view and the map style (blue palette, borders, 3D buildings)
   zones/    country and region zones: shapes, hover, click rules, breadcrumb
@@ -81,6 +82,16 @@ a point moved 5 to 10 km from where they are; nobody's real position is ever sen
 Where you are is set in Settings, Location (`location/`): choose one of three modes, then give a position from the
 browser or by clicking the map. A new user sees the same choice once in a dialog on the map and can skip it, which
 leaves them anonymous. The server allows a position to change once a day and says so when it refuses.
+
+## People
+
+The People button opens a panel on the left: a list you can search by name and filter (All, Near me, In the selected
+country or region, Friends, Online), with a green dot for people who are online, and a card for each person with a way to
+send a friend request and to show them on the map. A pin on the map opens the same card. Two switches in Settings,
+Location decide whether you appear in the list and whether others see you online.
+
+`people/fixtures/` holds responses captured from the real backend. Tests replay them because a hand-written test answer
+leaves out the `null` fields the server really sends; that is how a crash on a null distance once got past the tests.
 
 ## Notes
 

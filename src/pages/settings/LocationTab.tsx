@@ -4,6 +4,7 @@ import { Button, FormMessage } from '../../components/Button'
 import { LocationChooser } from '../../location/LocationChooser'
 import { modeInfo } from '../../location/modes'
 import { useClearLocation, useMyLocation } from '../../location/useMyLocation'
+import { PrivacySection } from './PrivacySection'
 
 export function LocationTab() {
   const me = useMyLocation().data
@@ -27,6 +28,8 @@ export function LocationTab() {
       </section>
 
       <LocationChooser />
+
+      <PrivacySection />
 
       <section aria-labelledby="forget-heading" className="flex flex-col gap-3 border-t border-edge pt-6">
         <h2 id="forget-heading" className="text-sm font-medium">
