@@ -51,6 +51,22 @@ describe('nextSelection', () => {
   })
 })
 
+describe('subjects', () => {
+  const chess = { id: 9, name: 'Chess', roomId: 90 }
+
+  it('a subject chat is not in any country, so the next click on a country opens that country', () => {
+    const subject: Selection = { level: 'subject', subject: chess }
+
+    expect(nextSelection(subject, { country: italy })).toEqual(inItaly)
+    expect(nextSelection(subject, { country: italy, region: lazio })).toEqual(inItaly)
+    expect(nextSelection(subject, {})).toBeNull()
+  })
+
+  it('opens the subject room', () => {
+    expect(roomOf({ level: 'subject', subject: chess }, 1)).toBe(90)
+  })
+})
+
 describe('roomOf', () => {
   it('gives the room each level opens', () => {
     expect(roomOf(NO_SELECTION, 1)).toBeUndefined()

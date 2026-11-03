@@ -80,6 +80,17 @@ describe('ChatDrawer', () => {
     expect(screen.getByRole('heading', { name: 'Italy' })).toBeInTheDocument()
   })
 
+  it('opens the chat of a selected subject, with its icon in the header', async () => {
+    backend([msg(1, 'a chess message')])
+    useZoneStore.setState({ selection: { level: 'subject', subject: { id: 9, name: 'Chess', roomId: 5, emoji: '♟️' } } })
+    renderDrawer()
+
+    expect(await screen.findByText('a chess message')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Chess' })).toBeInTheDocument()
+    expect(screen.getByText('Subject chat')).toBeInTheDocument()
+    expect(screen.getByRole('complementary', { name: 'Chess chat' })).toHaveTextContent('♟️')
+  })
+
   it('says so when the room is empty', async () => {
     backend([])
     renderDrawer()

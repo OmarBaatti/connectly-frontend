@@ -28,6 +28,12 @@ export function ZoneBreadcrumb() {
   return (
     <nav aria-label="Chat location" className="glass pointer-events-auto flex w-fit items-center gap-1 rounded-full p-1">
       <Chip label="Global" active={selection.level === 'global'} onClick={() => select({ level: 'global' })} />
+      {selection.level === 'subject' && (
+        <>
+          <Divider />
+          <Chip label={selection.subject.name} active />
+        </>
+      )}
       {country && (
         <>
           <Divider />

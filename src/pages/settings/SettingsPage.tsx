@@ -1,4 +1,6 @@
+import type { ReactNode } from 'react'
 import { NavLink, Navigate, useParams } from 'react-router'
+import { useSession } from '../../auth/session'
 import { AppHeader } from '../../components/AppHeader'
 import { AboutTab } from './AboutTab'
 import { AccountTab } from './AccountTab'
@@ -6,19 +8,32 @@ import { AppearanceTab } from './AppearanceTab'
 import { LocationTab } from './LocationTab'
 import { ProfileTab } from './ProfileTab'
 import { SecurityTab } from './SecurityTab'
+import { SubjectsTab } from './SubjectsTab'
 
-const TABS = [
+interface Tab {
+  id: string
+  label: string
+  title: string
+  element: ReactNode
+  adminOnly?: boolean
+}
+
+const TABS: Tab[] = [
   { id: 'profile', label: 'Profile', title: 'Your profile', element: <ProfileTab /> },
   { id: 'location', label: 'Location', title: 'Location and privacy', element: <LocationTab /> },
   { id: 'security', label: 'Security', title: 'Password and sessions', element: <SecurityTab /> },
   { id: 'appearance', label: 'Appearance', title: 'How Connectly looks', element: <AppearanceTab /> },
   { id: 'account', label: 'Account', title: 'Your account', element: <AccountTab /> },
+  { id: 'subjects', label: 'Subjects', title: 'Subjects and their icons', element: <SubjectsTab />, adminOnly: true },
   { id: 'about', label: 'About', title: 'About Connectly', element: <AboutTab /> },
 ]
 
 export function SettingsPage() {
   const { tab } = useParams()
-  const current = TABS.find((t) => t.id === tab)
+  const isAdmin = useSession((s) => s.user?.role === 'ADMIN')
+  // Tabs meant for admins are not shown to anyone else, and opening their address sends you to the profile.
+  const tabs = TABS.filter((t) => !t.adminOnly || isAdmin)
+  const current = tabs.find((t) => t.id === tab)
   if (!current) return <Navigate to="/settings/profile" replace />
 
   return (
@@ -31,7 +46,7 @@ export function SettingsPage() {
         <AppHeader />
         <div className="flex flex-col gap-4 md:flex-row">
           <nav aria-label="Settings sections" className="glass flex shrink-0 gap-1 overflow-x-auto rounded-2xl p-2 md:w-52 md:flex-col">
-            {TABS.map((t) => (
+            {tabs.map((t) => (
               <NavLink
                 key={t.id}
                 to={`/settings/${t.id}`}

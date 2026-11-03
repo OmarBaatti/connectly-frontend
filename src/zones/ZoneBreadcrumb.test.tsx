@@ -35,6 +35,16 @@ describe('ZoneBreadcrumb', () => {
     expect(useZoneStore.getState().selection).toEqual({ level: 'country', country: italy })
   })
 
+  it('shows a subject after Global, and goes back to the global chat from there', async () => {
+    useZoneStore.setState({ selection: { level: 'subject', subject: { id: 9, name: 'Chess', roomId: 90 } } })
+    render(<ZoneBreadcrumb />)
+
+    expect(screen.getByRole('navigation', { name: 'Chat location' })).toHaveTextContent('Global›Chess')
+    await userEvent.click(screen.getByRole('button', { name: 'Global' }))
+
+    expect(useZoneStore.getState().selection).toEqual({ level: 'global' })
+  })
+
   it('opens the global chat from the first step', async () => {
     useZoneStore.setState({ selection: { level: 'country', country: italy } })
     render(<ZoneBreadcrumb />)

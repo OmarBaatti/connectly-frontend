@@ -1,3 +1,5 @@
+import type { SubjectRef } from '../subjects/types'
+
 /** A country or region that opens a chat room. */
 export interface Zone {
   code: string
@@ -8,6 +10,7 @@ export interface Zone {
 export type Selection =
   | { level: 'none' }
   | { level: 'global' }
+  | { level: 'subject'; subject: SubjectRef }
   | { level: 'country'; country: Zone }
   | { level: 'region'; country: Zone; region: Zone }
 
@@ -43,6 +46,8 @@ export function roomOf(selection: Selection, globalRoomId: number | undefined): 
   switch (selection.level) {
     case 'global':
       return globalRoomId
+    case 'subject':
+      return selection.subject.roomId
     case 'country':
       return selection.country.roomId
     case 'region':

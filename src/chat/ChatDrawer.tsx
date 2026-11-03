@@ -1,12 +1,15 @@
 import { NO_SELECTION, roomOf, type Selection } from '../zones/selection'
 import { useZoneData } from '../zones/useZoneData'
 import { useZoneStore } from '../zones/zoneStore'
+import { SubjectIcon } from '../subjects/SubjectIcon'
 import { RoomChat } from './RoomChat'
 
 function describe(selection: Selection): { title: string; subtitle: string } {
   switch (selection.level) {
     case 'global':
       return { title: 'Global chat', subtitle: 'Everyone on Connectly' }
+    case 'subject':
+      return { title: selection.subject.name, subtitle: 'Subject chat' }
     case 'country':
       return { title: selection.country.name, subtitle: 'Country chat' }
     case 'region':
@@ -28,9 +31,10 @@ export function ChatDrawer() {
   return (
     <aside
       aria-label={`${title} chat`}
-      className="glass-strong pointer-events-auto absolute top-[5.25rem] right-4 bottom-12 z-10 flex w-[min(26rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl"
+      className="glass-strong pointer-events-auto absolute top-[5.25rem] right-[5rem] bottom-12 z-10 flex w-[min(26rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl"
     >
       <header className="flex items-center gap-3 border-b border-edge px-4 py-3">
+        {selection.level === 'subject' && <SubjectIcon subject={selection.subject} size={36} />}
         <div className="min-w-0 flex-1">
           <h2 className="truncate font-semibold">{title}</h2>
           <p className="text-xs text-ink-soft">{subtitle}</p>

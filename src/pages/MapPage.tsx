@@ -7,6 +7,7 @@ import { OnboardingDialog } from '../location/OnboardingDialog'
 import { MapView } from '../map/MapView'
 import { useMapStore } from '../map/mapStore'
 import { PeoplePanel } from '../people/PeoplePanel'
+import { SubjectsMenu } from '../subjects/SubjectsMenu'
 import { PinLayer } from '../pins/PinLayer'
 import { useTheme } from '../theme/theme'
 import { ZoneBreadcrumb } from '../zones/ZoneBreadcrumb'
@@ -38,6 +39,7 @@ export function MapPage() {
         <ZoneBreadcrumb />
       </div>
       <LocationPicker map={map} />
+      <SubjectsMenu />
       <PeoplePanel />
       <ChatDrawer />
       <ZoneHover />

@@ -38,6 +38,7 @@ src/
   components/  shared pieces (header, avatar, buttons, form field, auth card)
   chat/     the chat drawer: messages, composer, reactions, polling and merging
   pins/     people on the map: bubbles, photos, your own pin, viewport handling
+  subjects/ the subjects menu and icons (fixtures/ holds the real API response)
   people/   the people panel: search, filters, profile cards, online dots (fixtures/ holds real API responses used by tests)
   location/ privacy modes, choosing a place, the first-run dialog
   map/      map view and the map style (blue palette, borders, 3D buildings)
@@ -92,6 +93,13 @@ Location decide whether you appear in the list and whether others see you online
 
 `people/fixtures/` holds responses captured from the real backend. Tests replay them because a hand-written test answer
 leaves out the `null` fields the server really sends; that is how a crash on a null distance once got past the tests.
+
+## Subjects
+
+The round button at the top right opens a column of circles, one per subject, each with its icon and name; choosing one
+opens that subject's chat in the drawer (the drawer sits beside the column). A subject's icon is an uploaded image, else
+its default emoji, else its first letter. Admins get a Subjects tab in Settings to create subjects (name, description,
+emoji, optional image in one step), edit them, replace or remove the image, and delete them.
 
 ## Notes
 

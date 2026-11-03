@@ -1,0 +1,98 @@
+[
+  {
+    "id": 3,
+    "name": "Art & Design",
+    "description": "Drawing, design and creativity",
+    "emoji": "🎨",
+    "imageUrl": null,
+    "roomId": 254
+  },
+  {
+    "id": 8,
+    "name": "Cooking",
+    "description": "Recipes and food culture",
+    "emoji": "🍳",
+    "imageUrl": null,
+    "roomId": 259
+  },
+  {
+    "id": 4,
+    "name": "Fitness",
+    "description": "Training, nutrition and health",
+    "emoji": "💪",
+    "imageUrl": null,
+    "roomId": 255
+  },
+  {
+    "id": 2,
+    "name": "Gaming",
+    "description": "Video games and board games",
+    "emoji": "🎮",
+    "imageUrl": null,
+    "roomId": 253
+  },
+  {
+    "id": 9,
+    "name": "IT",
+    "description": "Programming, hardware and tech news",
+    "emoji": "💻",
+    "imageUrl": null,
+    "roomId": 260
+  },
+  {
+    "id": 11,
+    "name": "Movies & TV",
+    "description": "Films and series",
+    "emoji": "🎬",
+    "imageUrl": null,
+    "roomId": 262
+  },
+  {
+    "id": 7,
+    "name": "Music",
+    "description": "Listening, playing and producing",
+    "emoji": "🎵",
+    "imageUrl": null,
+    "roomId": 258
+  },
+  {
+    "id": 12,
+    "name": "Photography",
+    "description": "Gear, techniques and shots",
+    "emoji": "📷",
+    "imageUrl": null,
+    "roomId": 263
+  },
+  {
+    "id": 1,
+    "name": "Readers",
+    "description": "Books, authors and reading habits",
+    "emoji": "📚",
+    "imageUrl": null,
+    "roomId": 252
+  },
+  {
+    "id": 6,
+    "name": "Science",
+    "description": "Discoveries and curiosities",
+    "emoji": "🔬",
+    "imageUrl": null,
+    "roomId": 257
+  },
+  {
+    "id": 5,
+    "name": "Sports",
+    "description": "Teams, matches and athletes",
+    "emoji": "⚽",
+    "imageUrl": null,
+    "roomId": 256
+  },
+  {
+    "id": 10,
+    "name": "Travel",
+    "description": "Trips, tips and meetups",
+    "emoji": "✈️",
+    "imageUrl": null,
+    "roomId": 261
+  }
+]

@@ -122,6 +122,18 @@ body {
   display: none;
 }
 
+/* Subjects drop in one after another when the menu opens. */
+.subject-in {
+  animation: subject-in 220ms ease-out both;
+}
+
+@keyframes subject-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.9);
+  }
+}
+
 /* Your own pin pulses gently so it is easy to find. */
 .own-pin-ring {
   box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 60%, transparent);
