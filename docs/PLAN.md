@@ -32,8 +32,9 @@ The backend is the one handed in for the exam; this client is the base of the pr
 
 Each phase ends with the app working, tests passing and a commit. The backend is extended only when a screen needs it.
 
-**Done:** F0 (project, theme, login and register, map) and F1 (refresh-token sessions, settings with profile, photo,
-password, appearance, account and credits). The map was also calmed: roads only from zoom 10, our own country and
+**Done:** F0 (project, theme, login and register, map), F1 (refresh-token sessions, settings with profile, photo,
+password, appearance, account and credits) and F2 (country and region zones with hover, click rules and breadcrumb; the
+chat drawer that the selection opens is F3). The map was also calmed: roads only from zoom 10, our own country and
 region borders in both themes, glass controls, collapsed credit. The top bar is a placeholder that grows in F2 to F5
 (global chat button, people search, subjects menu).
 

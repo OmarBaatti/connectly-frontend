@@ -15,8 +15,13 @@ const STYLE_URL: Record<Theme, string> = {
   light: 'https://tiles.openfreemap.org/styles/positron',
 }
 
-export function MapView({ theme }: { theme: Theme }) {
+/** `onReady` gets the map once its style has loaded, and null when it is taken down (a theme change builds a new one). */
+export function MapView({ theme, onReady }: { theme: Theme; onReady?: (map: MapLibreMap | null) => void }) {
   const container = useRef<HTMLDivElement>(null)
+  const ready = useRef(onReady)
+  useEffect(() => {
+    ready.current = onReady
+  })
 
   useEffect(() => {
     if (!container.current) return
@@ -42,13 +47,16 @@ export function MapView({ theme }: { theme: Theme }) {
           const credit = container.current?.querySelector('.maplibregl-ctrl-attrib')
           credit?.classList.remove('maplibregl-compact-show')
           credit?.removeAttribute('open')
-        })      })
+          ready.current?.(map ?? null)
+        })
+      })
       .catch(() => {
         /* tiles unreachable: the page stays usable, the map area is simply empty */
       })
 
     return () => {
       cancelled = true
+      ready.current?.(null)
       map?.remove()
     }
   }, [theme])

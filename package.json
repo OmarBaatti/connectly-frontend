@@ -9,7 +9,8 @@
     "lint": "oxlint",
     "test": "vitest run",
     "api:types": "npx --yes -p typescript@5 -p openapi-typescript openapi-typescript http://localhost:8080/v3/api-docs -o src/api/schema.d.ts",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "zones": "node scripts/build-zones.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.4",
@@ -26,11 +27,13 @@
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.8",
+    "@types/geojson": "^7946.0.16",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
     "jsdom": "^29.1.1",
+    "mapshaper": "^0.7.101",
     "oxlint": "^1.89.0",
     "typescript": "~7.0.2",
     "vite": "^8.3.5",

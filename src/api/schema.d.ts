@@ -420,6 +420,38 @@ export interface paths {
         patch: operations["changeRole"];
         trace?: never;
     };
+    "/api/zones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["zones"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/zones/countries/{code}/regions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["regions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/users/{id}": {
         parameters: {
             query?: never;
@@ -1040,6 +1072,25 @@ export interface components {
         RoleRequest: {
             /** @enum {string} */
             role: "USER" | "MODERATOR" | "ADMIN";
+        };
+        ZoneCountryResponse: {
+            code?: string;
+            name?: string;
+            /** Format: int64 */
+            roomId?: number;
+            /** Format: int64 */
+            mappedRegions?: number;
+        };
+        ZonesResponse: {
+            /** Format: int64 */
+            globalRoomId?: number;
+            countries?: components["schemas"]["ZoneCountryResponse"][];
+        };
+        ZoneRegionResponse: {
+            code?: string;
+            name?: string;
+            /** Format: int64 */
+            roomId?: number;
         };
         PublicLocation: {
             /** @enum {string} */
@@ -2359,6 +2410,48 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["UserResponse"];
+                };
+            };
+        };
+    };
+    zones: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ZonesResponse"];
+                };
+            };
+        };
+    };
+    regions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ZoneRegionResponse"][];
                 };
             };
         };

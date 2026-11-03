@@ -25,6 +25,7 @@ that address in the backend's `CORS_ALLOWED_ORIGINS` setting.
 | `npm test` | Component and unit tests (Vitest, Testing Library) |
 | `npm run lint` | Lint (oxlint) |
 | `npm run api:types` | Regenerate `src/api/schema.d.ts` from the running backend's OpenAPI description |
+| `npm run zones -- --backend <path>` | Rebuild the country and region shapes in `public/zones/` and the backend's region list (see below) |
 
 Set `VITE_API_URL` to point the app at a backend on another address (for a production build).
 
@@ -36,9 +37,26 @@ src/
   auth/     session store (token and user) and the login and register calls
   components/  shared pieces (header, avatar, buttons, form field, auth card)
   map/      map view and the map style (blue palette, borders, 3D buildings)
+  zones/    country and region zones: shapes, hover, click rules, breadcrumb
   pages/    one file per screen; settings/ holds one file per settings tab
   theme/    dark and light theme
+scripts/    build-zones.mjs, which makes the map shapes and the matching backend region list
+public/zones/   the generated shapes
 ```
+
+## Map zones
+
+The shapes in `public/zones/` (about 4 MB: one file of countries, one file per country for its regions, loaded when you
+zoom into it) are built by `scripts/build-zones.mjs` from Natural Earth (public domain) and GeoNames (CC BY 4.0). The
+same script writes the backend's `seed/regions.json`, so every drawn region has a chat room: regions are linked to
+polygons by a code, first through the GeoNames code, then by name, then by position (the cities that fall inside).
+For each country the script tries three ways of cutting Natural Earth and keeps the one that matches the backend's
+regions; a country where none matches (Kenya, for instance) stays one zone. See the comment at the top of the script
+and the backend's `docs/DESIGN.md`. Run it again only to change the data or the level of detail; it downloads the
+sources into `.cache/` once.
+
+**Clicking:** the first click in a country opens its chat. A click on a region of that country opens the region's
+chat, moves between regions, and a second click on the same region goes back to the country. The ocean does nothing.
 
 ## Notes
 

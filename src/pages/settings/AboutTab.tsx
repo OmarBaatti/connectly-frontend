@@ -2,6 +2,8 @@ const CREDITS = [
   { name: '© OpenStreetMap contributors', href: 'https://www.openstreetmap.org/copyright', note: 'Map data (ODbL licence)' },
   { name: 'OpenFreeMap', href: 'https://openfreemap.org', note: 'Hosting of the map tiles' },
   { name: 'OpenMapTiles', href: 'https://openmaptiles.org', note: 'Map tile schema' },
+  { name: 'Natural Earth', href: 'https://www.naturalearthdata.com', note: 'Country and region shapes (public domain)' },
+  { name: 'GeoNames', href: 'https://www.geonames.org', note: 'Region names and cities (CC BY 4.0)' },
   { name: 'MapLibre GL JS', href: 'https://maplibre.org', note: 'The map engine' },
 ]
 
