@@ -49,7 +49,7 @@ export function personElement(user: Pick<MapPerson, 'username' | 'profileImageUr
 
 /** Several people close together: a bubble with how many, bigger the more there are. */
 export function clusterElement(count: number): HTMLElement {
-  const size = Math.round(Math.min(72, 38 + Math.log2(count) * 7))
+  const size = Math.round(Math.min(52, 28 + Math.log2(count) * 4.5))
   const button = document.createElement('button')
   button.setAttribute('aria-label', `${count} people, zoom in`)
   button.classList.add('grid', 'place-items-center', 'rounded-full', 'font-semibold', 'ring-2', 'ring-white', 'shadow-md')

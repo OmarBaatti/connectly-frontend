@@ -7,7 +7,7 @@ import { PrivacySection } from './PrivacySection'
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
 
-function backend(initial = { listed: true, showOnline: true }, putStatus = 200) {
+function backend(initial = { listed: true, showOnline: true, allowStrangerMessages: true }, putStatus = 200) {
   const puts: unknown[] = []
   let state = initial
   vi.stubGlobal(
@@ -41,12 +41,24 @@ describe('PrivacySection', () => {
   afterEach(() => vi.unstubAllGlobals())
 
   it('shows the current settings', async () => {
-    backend({ listed: false, showOnline: true })
+    backend({ listed: false, showOnline: true, allowStrangerMessages: false })
     renderSection()
 
     const listed = await screen.findByRole('switch', { name: /Show me in the people list/ })
     await vi.waitFor(() => expect(listed).not.toBeChecked())
     expect(screen.getByRole('switch', { name: /Show when I am online/ })).toBeChecked()
+    expect(screen.getByRole('switch', { name: /Allow messages from strangers/ })).not.toBeChecked()
+  })
+
+  it('lets you stop strangers from messaging you first', async () => {
+    const puts = backend()
+    renderSection()
+
+    const strangers = await screen.findByRole('switch', { name: /Allow messages from strangers/ })
+    await vi.waitFor(() => expect(strangers).toBeChecked())
+    await userEvent.click(strangers)
+
+    await vi.waitFor(() => expect(puts).toEqual([{ allowStrangerMessages: false }]))
   })
 
   it('changes one setting at a time', async () => {
@@ -62,7 +74,7 @@ describe('PrivacySection', () => {
   })
 
   it('shows what the server refused', async () => {
-    backend({ listed: true, showOnline: true }, 429)
+    backend({ listed: true, showOnline: true, allowStrangerMessages: true }, 429)
     renderSection()
 
     await userEvent.click(await screen.findByRole('switch', { name: /Show me in the people list/ }))

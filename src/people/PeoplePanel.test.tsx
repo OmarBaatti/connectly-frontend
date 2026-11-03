@@ -255,6 +255,26 @@ describe('PeoplePanel', () => {
     expect(screen.queryByRole('button', { name: 'Add friend' })).not.toBeInTheDocument()
   })
 
+  it('offers a Message button on the card', async () => {
+    backend(() => json(page([marco])), { canMessage: true })
+    renderPanel()
+
+    await userEvent.click(await screen.findByRole('button', { name: /marco/ }))
+
+    expect(await screen.findByRole('button', { name: 'Message' })).toBeInTheDocument()
+  })
+
+  it('says so, instead of offering a message, when the person only accepts messages from friends', async () => {
+    backend(() => json(page([marco])), { canMessage: false })
+    renderPanel()
+
+    await userEvent.click(await screen.findByRole('button', { name: /marco/ }))
+
+    expect(await screen.findByText('marco only accepts messages from friends.')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Message' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Add friend' })).toBeInTheDocument()
+  })
+
   it('closes with its button', async () => {
     backend(() => json(page([])))
     renderPanel()

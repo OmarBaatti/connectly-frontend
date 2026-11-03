@@ -971,10 +971,12 @@ export interface components {
         UpdatePrivacyRequest: {
             listed?: boolean;
             showOnline?: boolean;
+            allowStrangerMessages?: boolean;
         };
         PrivacyResponse: {
             listed?: boolean;
             showOnline?: boolean;
+            allowStrangerMessages?: boolean;
         };
         ChangePasswordRequest: {
             currentPassword: string;
@@ -1295,6 +1297,7 @@ export interface components {
             online?: boolean;
             /** @enum {string} */
             relationship?: "NONE" | "FRIENDS" | "REQUEST_SENT" | "REQUEST_RECEIVED";
+            canMessage?: boolean;
             interests?: components["schemas"]["InterestResponse"][];
         };
         NearbyUserResponse: {
@@ -1380,6 +1383,7 @@ export interface components {
             profileImageUrl?: string;
             listed?: boolean;
             showOnline?: boolean;
+            allowStrangerMessages?: boolean;
         };
         Reaction: {
             /** Format: int64 */

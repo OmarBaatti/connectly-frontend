@@ -29,6 +29,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import zlib from 'node:zlib'
 import mapshaper from 'mapshaper'
+// Node runs the same TypeScript the app uses, so the zoom boxes are computed by tested code.
+import { focusBox, ringArea } from '../src/zones/geo.ts'
 
 const args = Object.fromEntries(process.argv.slice(2).map((a, i, all) => (a.startsWith('--') ? [a.slice(2), all[i + 1]] : null)).filter(Boolean))
 const backend = args.backend
@@ -71,19 +73,6 @@ const groupCode = (cc, name, used) => {
   for (let n = 2; used.has(code); n++) code = `${base}-${n}`
   used.add(code)
   return code
-}
-
-/** The bounding box of a country's biggest piece, so "zoom to Russia" does not try to show the whole world. */
-function bboxOfBiggestPart(geometry) {
-  const parts = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
-  let best = null
-  for (const polygon of parts) {
-    let [w, s, e, n] = [Infinity, Infinity, -Infinity, -Infinity]
-    for (const [x, y] of polygon[0]) { w = Math.min(w, x); e = Math.max(e, x); s = Math.min(s, y); n = Math.max(n, y) }
-    const area = (e - w) * (n - s)
-    if (!best || area > best.area) best = { area, box: [w, s, e, n] }
-  }
-  return best.box.map((v) => Math.round(v * 100) / 100)
 }
 
 /** Reads the first file of a zip archive (enough for the single-file GeoNames downloads). */
@@ -177,12 +166,24 @@ for (const line of unzipFirst(fs.readFileSync(path.join(cache, 'cities15000.zip'
 }
 
 // --- countries
-const countries = []
+// Natural Earth cuts some countries into several shapes (France and its overseas islands, Cyprus and its
+// buffer zone) and leaves a few without a country code (Somaliland, Northern Cyprus). Each shape is filed
+// under the country that users in it are placed in, and a country becomes one feature of all its shapes.
+const ALSO = { SOL: 'SO', CYN: 'CY', CNM: 'CY', ESB: 'CY', WSB: 'CY', USG: 'CU' }
+const shapesByCode = new Map()
 for (const f of admin0.features) {
   const p = f.properties
-  const code = [p.ISO_A2_EH, p.ISO_A2].find((c) => c && c !== '-99')
+  const code = [p.ISO_A2_EH, p.ISO_A2].find((c) => c && c !== '-99') ?? ALSO[p.ADM0_A3]
   if (!code || !backendCountries.has(code)) continue
-  countries.push({ type: 'Feature', properties: { code, name: p.NAME_EN ?? p.NAME, bbox: bboxOfBiggestPart(f.geometry) }, geometry: f.geometry })
+  if (!shapesByCode.has(code)) shapesByCode.set(code, [])
+  shapesByCode.get(code).push({ name: p.NAME_EN ?? p.NAME, geometry: f.geometry, area: (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates).reduce((t, [outer]) => t + ringArea(outer), 0) })
+}
+const countries = []
+for (const [code, shapes] of shapesByCode) {
+  shapes.sort((a, b) => b.area - a.area)
+  const polygons = shapes.flatMap((shape) => (shape.geometry.type === 'Polygon' ? [shape.geometry.coordinates] : shape.geometry.coordinates))
+  const geometry = { type: 'MultiPolygon', coordinates: polygons }
+  countries.push({ type: 'Feature', properties: { code, name: shapes[0].name, bbox: focusBox(geometry).map((v) => Math.round(v * 100) / 100) }, geometry })
 }
 
 // --- regions

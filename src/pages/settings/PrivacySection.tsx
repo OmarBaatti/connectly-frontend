@@ -21,7 +21,7 @@ function Switch({ label, hint, checked, disabled, onChange }: { label: string; h
   )
 }
 
-/** Two switches: whether you appear in the people list, and whether others can see when you are online. */
+/** Three switches: whether you appear in the people list, whether others can see when you are online, and who may message you first. */
 export function PrivacySection() {
   const { privacy, update } = usePrivacy()
   const settings = privacy.data
@@ -45,6 +45,13 @@ export function PrivacySection() {
         checked={settings?.showOnline ?? true}
         disabled={busy}
         onChange={(showOnline) => update.mutate({ showOnline })}
+      />
+      <Switch
+        label="Allow messages from strangers"
+        hint="When off, only friends can start a private chat with you. Others have to send a friend request first."
+        checked={settings?.allowStrangerMessages ?? true}
+        disabled={busy}
+        onChange={(allowStrangerMessages) => update.mutate({ allowStrangerMessages })}
       />
       <FormMessage error={update.isError ? describeError(update.error) : privacy.isError ? describeError(privacy.error) : null} />
     </section>

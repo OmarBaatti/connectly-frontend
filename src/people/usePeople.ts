@@ -56,7 +56,7 @@ export function usePrivacy() {
     queryFn: () => request(api.GET('/api/users/me/privacy')),
   })
   const update = useMutation({
-    mutationFn: (change: { listed?: boolean; showOnline?: boolean }) => request(api.PUT('/api/users/me/privacy', { body: change })),
+    mutationFn: (change: { listed?: boolean; showOnline?: boolean; allowStrangerMessages?: boolean }) => request(api.PUT('/api/users/me/privacy', { body: change })),
     onSuccess: (updated) => queryClient.setQueryData(['privacy'], updated),
   })
   return { privacy, update }

@@ -78,9 +78,13 @@ export function ProfileView({ id, onBack }: { id: number; onBack: () => void }) 
             {person.relationship === 'REQUEST_SENT' && <p className="text-sm text-ink-soft">Friend request sent. Waiting for an answer.</p>}
             {person.relationship === 'REQUEST_RECEIVED' && <p className="text-sm text-brand">{person.username} wants to be your friend.</p>}
             {person.relationship === 'FRIENDS' && <p className="text-sm text-brand">You are friends.</p>}
-            <Button variant={person.relationship === 'NONE' ? 'ghost' : 'primary'} disabled={message.isPending} onClick={() => message.mutate(id)}>
-              {message.isPending ? 'Opening…' : 'Message'}
-            </Button>
+            {person.canMessage === false ? (
+              <p className="text-sm text-ink-soft">{person.username} only accepts messages from friends.</p>
+            ) : (
+              <Button variant={person.relationship === 'NONE' ? 'ghost' : 'primary'} disabled={message.isPending} onClick={() => message.mutate(id)}>
+                {message.isPending ? 'Opening…' : 'Message'}
+              </Button>
+            )}
             <FormMessage error={send.isError ? describeError(send.error) : message.isError ? describeError(message.error) : null} />
             {hasPin && map && (
               <Button

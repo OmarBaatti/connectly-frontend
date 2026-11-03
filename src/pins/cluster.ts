@@ -26,7 +26,7 @@ export interface Drawn {
 type Properties = { person: MapPerson }
 
 /** Two pins closer than this many pixels on screen become one group. */
-export const GROUP_RADIUS_PX = 56
+export const GROUP_RADIUS_PX = 46
 /** Beyond this zoom every person is drawn alone, however close. */
 export const MAX_GROUP_ZOOM = 16
 
