@@ -1,6 +1,6 @@
 import { API_BASE } from '../api/base'
 import type { components } from '../api/schema'
-import { hasSessionHint, useSession } from './session'
+import { useSession } from './session'
 
 let inFlight: Promise<boolean> | null = null
 
@@ -34,7 +34,12 @@ async function requestNewToken(): Promise<boolean> {
   }
 }
 
-/** Run once before the first screen: brings back the login of a returning visitor. */
+/**
+ * Run once before the first screen: brings back the login of a returning visitor from the refresh cookie. It always
+ * asks, because the cookie is the only record of a login: the page keeps no flag of its own, so a login made on
+ * another address of the same site, or before site data was cleared, is found too. A first-time visitor just gets
+ * a quick refusal and sees the login page.
+ */
 export async function restoreSession(): Promise<void> {
-  if (!useSession.getState().token && hasSessionHint()) await refreshSession()
+  if (!useSession.getState().token) await refreshSession()
 }

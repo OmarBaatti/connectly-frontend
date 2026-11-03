@@ -128,16 +128,25 @@ describe('restoreSession', () => {
   })
   afterEach(() => vi.unstubAllGlobals())
 
-  it('logs a returning visitor back in from the refresh cookie', async () => {
-    localStorage.setItem('connectly.session', '1')
+  it('logs a returning visitor back in from the refresh cookie alone, with nothing stored by the page', async () => {
     backend()
 
     await restoreSession()
 
     expect(useSession.getState().token).toBe('new')
+    expect(localStorage.length).toBe(0)
   })
 
-  it('does not call the server for a first-time visitor', async () => {
+  it('leaves a first-time visitor logged out when the server has no cookie for them', async () => {
+    backend({ refreshStatus: 401 })
+
+    await expect(restoreSession()).resolves.toBeUndefined()
+
+    expect(useSession.getState().token).toBeNull()
+  })
+
+  it('does not ask again when there is already a session', async () => {
+    useSession.getState().setSession('already', user)
     const { fake } = backend()
 
     await restoreSession()

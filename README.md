@@ -97,9 +97,10 @@ leaves out the `null` fields the server really sends; that is how a crash on a n
 
 - **Sessions.** The access token (15 minutes) lives only in memory. The long-lived part is a refresh token in an
   `HttpOnly` cookie that scripts cannot read. When a request is refused for an expired token the client refreshes once
-  (shared between simultaneous requests) and repeats it, and on a page load it logs a returning visitor back in. The
-  only thing kept in `localStorage` is a flag saying this browser had a login. This needs the page and the API on one
-  origin, which the dev and preview proxies provide.
+  (shared between simultaneous requests) and repeats it, and on every page load it logs a returning visitor back in
+  from the cookie. The page stores nothing about the login itself, so it is found again on any address of the same site
+  (the dev server on 5173, the preview on 4173) and after site data is cleared, as long as the cookie lives (30 days).
+  This needs the page and the API on one origin, which the dev and preview proxies provide.
 - **Map tiles** come from OpenFreeMap (no key needed). They are recoloured in `src/map/style.ts`.
 - **The map needs a visible browser window.** MapLibre loads tiles from animation frames, which browsers pause for
   hidden windows.

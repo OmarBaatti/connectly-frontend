@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { hasSessionHint, useSession } from './session'
+import { useSession } from './session'
 
 const user = { id: 1, username: 'omar', email: 'omar@test.dev' }
 
@@ -17,18 +17,12 @@ describe('session store', () => {
     expect(JSON.stringify({ ...localStorage })).not.toContain('abc')
   })
 
-  it('remembers only that this browser had a login', () => {
-    expect(hasSessionHint()).toBe(false)
-    useSession.getState().setSession('abc', user)
-    expect(hasSessionHint()).toBe(true)
-  })
-
   it('forgets everything on clear', () => {
     useSession.getState().setSession('abc', user)
     useSession.getState().clear()
 
     expect(useSession.getState().token).toBeNull()
-    expect(hasSessionHint()).toBe(false)
+    expect(useSession.getState().user).toBeNull()
   })
 
   it('still works when storage throws', () => {
