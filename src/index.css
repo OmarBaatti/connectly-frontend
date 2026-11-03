@@ -111,9 +111,30 @@ body {
   filter: invert(1) brightness(1.2);
 }
 
-.maplibregl-ctrl-attrib a,
-.maplibregl-ctrl-attrib-button {
+/* The credit line: small, quiet, and without a box, so it sits on the map instead of over it. */
+.maplibregl-ctrl-attrib {
+  background: transparent !important;
+  margin: 0 !important;
+  padding: 0 8px 4px !important;
+  font-size: 10px !important;
+  line-height: 1.3;
   color: var(--ink-soft) !important;
+  opacity: 0.75;
+  text-shadow: 0 0 3px var(--page);
+  transition: opacity 0.15s;
+}
+
+.maplibregl-ctrl-attrib:hover {
+  opacity: 1;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: inherit !important;
+  text-decoration: none;
+}
+
+.maplibregl-ctrl-attrib a:hover {
+  text-decoration: underline;
 }
 
 /* The card that opens on a person's pin. */

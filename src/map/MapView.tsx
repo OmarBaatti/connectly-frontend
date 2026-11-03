@@ -40,8 +40,8 @@ export function MapView({ theme, onReady }: { theme: Theme; onReady?: (map: MapL
           center: [12, 30],
           zoom: 2,
           maxPitch: 70,
-          // The credits (OpenStreetMap, OpenFreeMap...) are listed in Settings under About instead of on the map.
-          attributionControl: false,
+          // The credit the OpenStreetMap and OpenFreeMap licences ask for: one small line, styled in index.css.
+          attributionControl: { compact: false },
         })
         map.addControl(new NavigationControl({ visualizePitch: true }), 'bottom-left')
         map.once('load', () => {
