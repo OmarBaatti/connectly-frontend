@@ -3,6 +3,7 @@ import { useSession } from '../auth/session'
 import { useTheme } from '../theme/theme'
 import { usePeopleUi } from '../people/peopleUi'
 import { useSocialUi } from '../social/socialUi'
+import { useStatsUi } from '../stats/statsUi'
 import { badgeCount, badgeText } from '../social/types'
 import { useNotifications } from '../social/useSocial'
 import { useZoneStore } from '../zones/zoneStore'
@@ -31,6 +32,8 @@ export function AppHeader({ onMap = false }: { onMap?: boolean }) {
   const peopleOpen = usePeopleUi((s) => s.open)
   const togglePeople = usePeopleUi((s) => s.toggle)
   const { theme, toggle } = useTheme()
+  const statsOpen = useStatsUi((s) => s.open)
+  const toggleStats = useStatsUi((s) => s.toggle)
   const inboxOpen = useSocialUi((s) => s.open)
   const toggleInbox = useSocialUi((s) => s.toggle)
   const openTab = useSocialUi((s) => s.openTab)
@@ -57,6 +60,19 @@ export function AppHeader({ onMap = false }: { onMap?: boolean }) {
               <path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 5a3.5 3.5 0 010 6.5M18 14.5c2 .6 3.2 2.4 3.5 5" />
             </svg>
             <span className="hidden sm:inline">People</span>
+          </button>
+        )}
+        {onMap && (
+          <button
+            type="button"
+            aria-pressed={statsOpen}
+            onClick={toggleStats}
+            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition ${statsOpen ? 'bg-brand/25 font-medium text-ink' : 'text-ink-soft hover:bg-white/10 hover:text-ink'}`}
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+            </svg>
+            <span className="hidden sm:inline">Stats</span>
           </button>
         )}
         {onMap && (

@@ -1,0 +1,23 @@
+[
+  {
+    "code": "IT",
+    "name": "Italy",
+    "flagUrl": "https://flagcdn.com/w320/it.png",
+    "users": 13,
+    "messages": 0
+  },
+  {
+    "code": "FR",
+    "name": "France",
+    "flagUrl": "https://flagcdn.com/w320/fr.png",
+    "users": 1,
+    "messages": 0
+  },
+  {
+    "code": "JP",
+    "name": "Japan",
+    "flagUrl": "https://flagcdn.com/w320/jp.png",
+    "users": 1,
+    "messages": 0
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "name": "Global",
+    "type": "GLOBAL",
+    "messages": 57,
+    "authors": 18,
+    "lastMessageAt": "2026-11-03T13:03:27.204448Z"
+  },
+  {
+    "id": 258,
+    "name": "Music",
+    "type": "INTEREST",
+    "messages": 1,
+    "authors": 1,
+    "lastMessageAt": "2026-11-03T12:11:27.306598Z"
+  }
+]

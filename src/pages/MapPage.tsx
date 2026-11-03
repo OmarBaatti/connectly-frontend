@@ -8,6 +8,7 @@ import { MapView } from '../map/MapView'
 import { useMapStore } from '../map/mapStore'
 import { PeoplePanel } from '../people/PeoplePanel'
 import { InboxPanel } from '../social/InboxPanel'
+import { StatsPanel } from '../stats/StatsPanel'
 import { SubjectsMenu } from '../subjects/SubjectsMenu'
 import { PinLayer } from '../pins/PinLayer'
 import { useTheme } from '../theme/theme'
@@ -43,6 +44,7 @@ export function MapPage() {
       <SubjectsMenu />
       <PeoplePanel />
       <InboxPanel />
+      <StatsPanel />
       <ChatDrawer />
       <ZoneHover />
       <OnboardingDialog />

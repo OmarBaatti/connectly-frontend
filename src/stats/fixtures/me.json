@@ -1,0 +1,16 @@
+{
+  "roomMessages": 3,
+  "directMessages": 0,
+  "reactionsGiven": 0,
+  "reactionsReceived": 0,
+  "friends": 0,
+  "firstMessageAt": "2026-11-03T13:03:27.139676Z",
+  "favoriteRooms": [
+    {
+      "id": 1,
+      "name": "Global",
+      "messages": 3
+    }
+  ],
+  "reactionsReceivedByEmoji": []
+}

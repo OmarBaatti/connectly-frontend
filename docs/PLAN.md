@@ -38,7 +38,7 @@ filters, profile cards, online status and the two visibility switches) and F6 (t
 at the top right that opens a column of icon circles; admins manage subjects and their icons in Settings), F7 (a bell in the
 top bar with a count of unread messages and waiting friend requests, opening an inbox panel with conversations,
 friends and requests; a Message button on profile cards; private chats reuse the chat components and mark themselves
-read when opened; the bell and lists are polled every 8 to 30 seconds until F10) and F3 (the
+read when opened; the bell and lists are polled every 8 to 30 seconds until F10), F8 (a Stats panel with three tabs: the selected chat's messages per day over 7, 30 or 90 days and, for a country, its community size; the biggest countries, most active chats and people; and your own numbers; it needed no backend change because the stats endpoints already existed) and F3 (the
 chat drawer: messages, load older, post, edit, delete, reactions, report, and a Global chat button). F3 needed no
 backend change: instead of an `after` parameter the newest page is fetched every 4 seconds and merged, which also
 brings in edits, deletions and reactions that `after` would miss. WebSocket replaces the polling in F10. The map was also calmed: roads only from zoom 10, our own country and
