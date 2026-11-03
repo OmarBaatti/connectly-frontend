@@ -47,6 +47,17 @@ describe('themedStyle', () => {
     expect(ids.indexOf('buildings-3d')).toBe(ids.indexOf('label') - 1)
   })
 
+  it('labels places with their English name when there is one', () => {
+    const withLabel = {
+      ...base,
+      layers: [{ id: 'place', type: 'symbol', source: 'openmaptiles', 'source-layer': 'place', layout: { 'text-field': '{name}' }, paint: {} }],
+    } as unknown as StyleSpecification
+    const label = themedStyle(withLabel, 'dark').layers.find((l) => l.id === 'place') as unknown as {
+      layout: Record<string, unknown>
+    }
+    expect(JSON.stringify(label.layout['text-field'])).toContain('name:en')
+  })
+
   it('does not change the style it is given', () => {
     themedStyle(base, 'dark')
     expect(base.layers).toHaveLength(3)

@@ -1,8 +1,13 @@
-import { Map as MapLibreMap, NavigationControl, type StyleSpecification } from 'maplibre-gl'
+import { Map as MapLibreMap, NavigationControl, setWorkerUrl, type StyleSpecification } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import { useEffect, useRef } from 'react'
 import type { Theme } from '../theme/theme'
 import { themedStyle } from './style'
+
+// MapLibre finds its worker next to its own file, which no longer exists once Vite bundles the app into
+// one script (the map then stays blank). Vite builds the worker as its own file and we point MapLibre at it.
+setWorkerUrl(workerUrl)
 
 // OpenFreeMap serves free vector tiles without a key. We start from its "dark" and "positron" styles.
 const STYLE_URL: Record<Theme, string> = {

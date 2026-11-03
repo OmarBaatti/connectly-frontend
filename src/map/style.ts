@@ -48,6 +48,8 @@ function mapColors(value: unknown, change: (color: string) => string): unknown {
   return value
 }
 
+const ENGLISH_NAME = ['coalesce', ['get', 'name:en'], ['get', 'name:latin'], ['get', 'name']]
+
 const PALETTE: Record<Theme, { background: string; water: string; building: string }> = {
   dark: { background: '#071326', water: '#0d2a52', building: '#2f6aa8' },
   light: { background: '#eaf4ff', water: '#b4d4f2', building: '#b9d3ee' },
@@ -58,13 +60,16 @@ export function themedStyle(style: StyleSpecification, theme: Theme): StyleSpeci
   const colors = PALETTE[theme]
   const layers = style.layers.map((layer) => {
     if (!('paint' in layer) || !layer.paint) return layer
+    const layout: Record<string, unknown> | undefined = 'layout' in layer && layer.layout ? { ...layer.layout } : undefined
+    // English-only app: show the English name when the map has one, instead of several scripts stacked.
+    if (layout && 'text-field' in layout) layout['text-field'] = ENGLISH_NAME
     const paint: Record<string, unknown> = { ...layer.paint }
     for (const key of Object.keys(paint)) {
       if (key.endsWith('-color') && theme === 'dark') paint[key] = mapColors(paint[key], toBlue)
     }
     if (layer.id === 'background') paint['background-color'] = colors.background
     if (layer.id === 'water') paint['fill-color'] = colors.water
-    return { ...layer, paint } as typeof layer
+    return { ...layer, ...(layout ? { layout } : {}), paint } as typeof layer
   })
 
   const firstLabel = layers.find((layer) => layer.type === 'symbol')
