@@ -5,6 +5,7 @@ import { AppHeader } from '../components/AppHeader'
 import { SheetLayout } from '../layout/SheetLayout'
 import { LocationPicker } from '../location/LocationPicker'
 import { OnboardingDialog } from '../location/OnboardingDialog'
+import { Daylight } from '../map/Daylight'
 import { MapView } from '../map/MapView'
 import { ProjectionToggle } from '../map/ProjectionToggle'
 import { useMapStore } from '../map/mapStore'
@@ -40,6 +41,7 @@ export function MapPage() {
               if (import.meta.env.VITE_E2E) (window as unknown as { __map: MapLibreMap | null }).__map = ready
             }}
           />
+          <Daylight map={map} />
           <ZoneLayers map={map} />
           <PinLayer map={map} />
           <div className="pointer-events-none absolute top-3 left-3 z-10">

@@ -13,7 +13,7 @@ export function ProjectionToggle() {
       aria-pressed={globe}
       title={globe ? 'Flat map' : 'Globe'}
       onClick={toggle}
-      className={`glass absolute right-3 bottom-12 z-10 grid size-10 place-items-center rounded-full border border-edge shadow-md transition hover:bg-hover ${globe ? 'text-brand' : 'text-ink'}`}
+      className={`glass absolute bottom-28 left-3 z-10 grid size-10 place-items-center rounded-full border border-edge shadow-md transition hover:bg-hover ${globe ? 'text-brand' : 'text-ink'}`}
     >
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
         <circle cx="12" cy="12" r="9" />

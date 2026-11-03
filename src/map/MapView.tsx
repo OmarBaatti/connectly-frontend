@@ -40,15 +40,11 @@ export function MapView({ theme, onReady }: { theme: Theme; onReady?: (map: MapL
           center: [12, 30],
           zoom: 2,
           maxPitch: 70,
-          attributionControl: { compact: true },
+          // The credits (OpenStreetMap, OpenFreeMap...) are listed in Settings under About instead of on the map.
+          attributionControl: false,
         })
         map.addControl(new NavigationControl({ visualizePitch: true }), 'bottom-left')
-        // The credit (required by the OpenStreetMap and OpenFreeMap licences) stays on the map as an "i" button
-        // instead of an open text line; it is also listed in Settings under About.
         map.once('load', () => {
-          const credit = container.current?.querySelector('.maplibregl-ctrl-attrib')
-          credit?.classList.remove('maplibregl-compact-show')
-          credit?.removeAttribute('open')
           live.current = map ?? null
           ready.current?.(map ?? null)
         })

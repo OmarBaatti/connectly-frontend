@@ -95,8 +95,7 @@ body {
 }
 
 /* MapLibre's own controls get the same frosted look as our panels. */
-.maplibregl-ctrl-group,
-.maplibregl-ctrl-attrib.maplibregl-compact {
+.maplibregl-ctrl-group {
   background: var(--glass) !important;
   border: 1px solid var(--glass-edge);
   box-shadow: var(--shadow) !important;
